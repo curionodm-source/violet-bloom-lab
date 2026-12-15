@@ -462,6 +462,93 @@ html:not([data-theme="dark"]) .hfg-fact::before{color:#9a6206}
 .hfg-hint{text-align:center;color:#c4aede;font-size:.9rem;margin-top:20px}
 html:not([data-theme="dark"]) .hfg-hint{color:#5d4a73}
 @media (prefers-reduced-motion:reduce){.hfg-info-inner,.hfg-dot span,.hfg-drag-hint{transition:none}}
+/* Sophisticated redesign, no emoji icons (Diuli, 2026-12-15) */
+html:not([data-theme="dark"]) .hfg{padding-top:10px}
+.hfg-eyebrow{display:flex;align-items:center;gap:14px;justify-content:center;font-size:.66rem;letter-spacing:.38em;text-indent:0}
+.hfg-eyebrow::before,.hfg-eyebrow::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(245,215,110,.65))}
+.hfg-eyebrow::after{background:linear-gradient(90deg,rgba(245,215,110,.65),transparent)}
+html:not([data-theme="dark"]) .hfg-eyebrow::before{background:linear-gradient(90deg,transparent,rgba(154,98,6,.55))}
+html:not([data-theme="dark"]) .hfg-eyebrow::after{background:linear-gradient(90deg,rgba(154,98,6,.55),transparent)}
+.hfg-title{font-size:clamp(1.85rem,6vw,3rem);line-height:1.14;margin-bottom:10px}
+.hfg-subtitle{font-size:clamp(.92rem,3.4vw,1.05rem);letter-spacing:.01em;margin-bottom:22px}
+.hfg-stage-frame{border:1px solid rgba(245,215,110,.38);border-radius:18px;padding:0;background:transparent;
+  box-shadow:0 24px 54px rgba(0,0,0,.42);overflow:hidden}
+html:not([data-theme="dark"]) .hfg-stage-frame{border-color:rgba(154,98,6,.35);box-shadow:0 24px 54px rgba(74,20,120,.16)}
+.hfg-stage{border-radius:17px}
+.hfg-counter{background:rgba(23,11,46,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(245,215,110,.32);border-radius:14px;padding:9px 14px 10px}
+.hfg-counter .hfg-pct{font-size:clamp(1.15rem,4.2vw,1.5rem)}
+.hfg-counter .hfg-pct small{color:#e7d194;font-size:.58em;letter-spacing:.06em}
+.hfg-counter .hfg-when{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-top:3px}
+.hfg-counter .hfg-stage-name{font-size:.74rem;color:#e6defa}
+.hfg-drag-hint{background:rgba(23,11,46,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(245,215,110,.32);padding:7px 15px;font-size:.78rem;font-weight:500;letter-spacing:.04em}
+.hfg-drag-hint::before,.hfg-drag-hint::after{content:"";display:inline-block;width:14px;height:1px;
+  background:rgba(245,215,110,.8);vertical-align:middle;margin:0 9px 3px 0}
+.hfg-drag-hint::after{margin:0 0 3px 9px}
+.hfg-meter-head{margin:22px 2px 0;align-items:center}
+.hfg-meter-label{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;
+  letter-spacing:.26em;text-transform:uppercase;color:#e7d194}
+html:not([data-theme="dark"]) .hfg-meter-label{color:#9a6206}
+.hfg-meter-label svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hfg-meter-stage{font-size:.8rem;letter-spacing:.02em}
+.hfg-slider-row{gap:14px;margin:0 2px}
+.hfg-slider-end{display:grid;place-items:center;color:#c4b5fd}
+html:not([data-theme="dark"]) .hfg-slider-end{color:#7e1fa2}
+.hfg-slider-end svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hfg input[type=range]{height:44px}
+.hfg input[type=range]::-webkit-slider-runnable-track{height:3px;border:none;border-radius:99px;
+  background:linear-gradient(to right,#7fb84f 0%,#a855f7 var(--fill),#3a2560 var(--fill))}
+html:not([data-theme="dark"]) input[type=range]::-webkit-slider-runnable-track{
+  background:linear-gradient(to right,#7fb84f 0%,#7e1fa2 var(--fill),#ddd0f2 var(--fill))}
+.hfg input[type=range]::-webkit-slider-thumb{width:27px;height:27px;margin-top:-12px;
+  background:radial-gradient(circle at 38% 34%,#fff 0%,#e9ddf7 55%,#c4b5fd 100%);
+  border:1px solid rgba(245,215,110,.9);box-shadow:0 3px 12px rgba(0,0,0,.4),inset 0 0 0 4px rgba(168,85,247,.18)}
+.hfg input[type=range]::-moz-range-track{height:3px;border:none;background:#3a2560}
+.hfg input[type=range]::-moz-range-thumb{width:25px;height:25px;border:1px solid rgba(245,215,110,.9)}
+.hfg-controls{margin:6px 2px 0;gap:18px;flex-wrap:nowrap}
+.hfg-dots{flex:1;gap:6px;flex-wrap:nowrap}
+.hfg-dot{flex:1;width:auto;height:30px;border-radius:0}
+.hfg-dot span{width:100%;height:3px;border-radius:99px;background:#3a2560;border:none;transition:background .25s}
+html:not([data-theme="dark"]) .hfg-dot span{background:#ddd0f2}
+.hfg-dot.hfg-active span{background:#f5d76e;transform:none}
+html:not([data-theme="dark"]) .hfg-dot.hfg-active span{background:#d97706}
+.hfg-grow-btn{flex:none;display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#f5d76e;background:transparent;
+  border:1px solid rgba(245,215,110,.55);padding:12px 22px;min-height:44px;box-shadow:none;transition:background .2s,color .2s}
+.hfg-grow-btn::before{content:"";width:0;height:0;border-left:8px solid currentColor;
+  border-top:5px solid transparent;border-bottom:5px solid transparent}
+.hfg-grow-btn:hover{background:rgba(245,215,110,.12)}
+html:not([data-theme="dark"]) .hfg-grow-btn{color:#7e1fa2;border-color:rgba(126,31,162,.5);background:transparent}
+html:not([data-theme="dark"]) .hfg-grow-btn:hover{background:rgba(126,31,162,.08)}
+.hfg-info{margin-top:20px;border-radius:18px;padding:22px 22px 20px;min-height:0;
+  background:rgba(36,16,74,.55);border:1px solid rgba(201,167,255,.22);box-shadow:none}
+html:not([data-theme="dark"]) .hfg-info{background:rgba(255,250,242,.75);border-color:rgba(201,167,245,.5)}
+.hfg-stage-label{font-size:.64rem;letter-spacing:.32em}
+.hfg-stage-title{font-size:clamp(1.35rem,4.6vw,1.8rem)}
+.hfg-stage-text{font-size:.98rem;line-height:1.62}
+.hfg-fact{display:block;background:none;border:none;border-left:2px solid rgba(245,215,110,.7);
+  border-radius:0;padding:2px 0 2px 14px;font-style:italic;color:#e6defa}
+html:not([data-theme="dark"]) .hfg-fact{background:none;color:#4a1478;border-left-color:rgba(217,119,6,.7)}
+.hfg-fact::before{content:""}
+.hfg-hint{font-size:.82rem;margin-top:18px;opacity:.85}
+@media (max-width:560px){
+  .hfg{padding-left:16px;padding-right:16px}
+  .hfg-controls{gap:14px}
+  .hfg-grow-btn{padding:11px 17px;font-size:.74rem}
+  .hfg-meter-stage{font-size:.76rem}
+}
+
+.hfg-info{margin-top:12px;padding:16px 18px 15px}
+.hfg-stage-label{margin-bottom:5px}
+.hfg-stage-title{font-size:clamp(1.2rem,4.4vw,1.55rem);margin-bottom:6px}
+.hfg-stage-text{font-size:.92rem;line-height:1.55;margin-bottom:10px}
+.hfg-fact{font-size:.82rem}
+.hfg-meter-head{margin-top:18px}
+@media (max-width:560px){
+  .hfg-title{font-size:1.72rem}
+  .hfg-subtitle{margin-bottom:18px}
+}
 
 /* Flower Finder (approved by Diuli 2026-12-15) — homepage section
    between How Flowers Grow and the Flower Library. */
@@ -595,17 +682,17 @@ html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7
 <div id="hfg-fxLayer"></div>
 <img class="hfg-layer-bee" id="hfg-layerBee" alt="" draggable="false">
 <div class="hfg-counter" aria-hidden="true"><span class="hfg-pct"><span id="hfg-counterPct">0</span><small>% grown</small></span><span class="hfg-when" id="hfg-counterWhen">Day 0</span><span class="hfg-stage-name" id="hfg-counterStage">The seed wakes up</span></div>
-<span class="hfg-drag-hint" id="hfg-dragHint" aria-hidden="true">↔&nbsp; Drag here to grow her</span>
+<span class="hfg-drag-hint" id="hfg-dragHint" aria-hidden="true">Drag to grow her</span>
 </div></div>
-<div class="hfg-meter-head"><span class="hfg-meter-label">🌱 Growth</span><span class="hfg-meter-stage" id="hfg-meterStage">Stage 1 of 10 · Day 0 · The seed wakes up</span></div>
-<div class="hfg-slider-row"><span class="hfg-slider-end" aria-hidden="true">🌱</span><input id="hfg-growth" type="range" min="0" max="1000" value="0" step="1" aria-label="Growth meter: slide to grow the flower over about ten weeks, from seed to new seeds"><span class="hfg-slider-end" aria-hidden="true">🌸</span></div>
-<div class="hfg-controls"><div class="hfg-dots" id="hfg-dots" role="group" aria-label="Jump to a stage"></div><button class="hfg-grow-btn" id="hfg-growBtn" type="button">▶&nbsp; Grow for me</button></div>
 <section class="hfg-info" aria-live="polite"><div class="hfg-info-inner" id="hfg-infoInner">
 <p class="hfg-stage-label" id="hfg-stageLabel">STAGE 1 OF 10 · DAY 0</p>
 <h3 class="hfg-stage-title" id="hfg-stageTitle">The seed wakes up</h3>
 <p class="hfg-stage-text" id="hfg-stageText">Rain soaks into the seed and it swells. Inside the hard coat, a tiny plant has been sleeping, waiting for water and warmth to say: it is time.</p>
 <span class="hfg-fact" id="hfg-stageFact">Some seeds can sleep for years, then wake up with water.</span>
 </div></section>
+<div class="hfg-meter-head"><span class="hfg-meter-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-6.5-5.5 0 4 2 6.5 6.5 5.5z"/><path d="M12 10c0-3.5 2.5-5.5 6.5-5.5 0 4-2 6.5-6.5 5.5z"/></svg><span>Growth</span></span><span class="hfg-meter-stage" id="hfg-meterStage">Stage 1 of 10 · Day 0 · The seed wakes up</span></div>
+<div class="hfg-slider-row"><span class="hfg-slider-end" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-6.5-5.5 0 4 2 6.5 6.5 5.5z"/><path d="M12 10c0-3.5 2.5-5.5 6.5-5.5 0 4-2 6.5-6.5 5.5z"/></svg></span><input id="hfg-growth" type="range" min="0" max="1000" value="0" step="1" aria-label="Growth meter: slide to grow the flower over about ten weeks, from seed to new seeds"><span class="hfg-slider-end" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-1.8-2-1.8-4.8 0-6.3 1.8 1.5 1.8 4.3 0 6.3zM14.2 12c2-1.8 4.8-1.8 6.3 0-1.5 1.8-4.3 1.8-6.3 0zM12 14.2c1.8 2 1.8 4.8 0 6.3-1.8-1.5-1.8-4.3 0-6.3zM9.8 12c-2 1.8-4.8 1.8-6.3 0 1.5-1.8 4.3-1.8 6.3 0z"/></svg></span></div>
+<div class="hfg-controls"><div class="hfg-dots" id="hfg-dots" role="group" aria-label="Jump to a stage"></div><button class="hfg-grow-btn" id="hfg-growBtn" type="button">Grow for me</button></div>
 <p class="hfg-hint">Drag on the picture, or slide the growth meter — about ten weeks of real life, under your finger.</p>
 </section>
 <section id="finder">

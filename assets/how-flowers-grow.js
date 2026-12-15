@@ -174,7 +174,7 @@ function frame(now){
    if(idx>0&&!pausedAt[idx]&&target>=STAGES[idx].start+0.03){
     pausedAt[idx]=true;pauseUntil=now+1000;
    }
-   if(target>=1){playing=false;setBtn("↻&nbsp; Grow again");}
+   if(target>=1){playing=false;setBtn("Grow again");}
   }
  }
  growth+=(target-growth)*(reduced?1:0.14);
@@ -185,14 +185,14 @@ function frame(now){
 function setBtn(label){btn.innerHTML=label;}
 function stopPlay(){
  playing=false;pauseUntil=0;
- setBtn(target>=0.999?"↻&nbsp; Grow again":"▶&nbsp; Grow for me");
+ setBtn(target>=0.999?"Grow again":"Grow for me");
 }
 slider.addEventListener("input",function(){
  tween=null;setTarget(slider.value/1000);stopPlay();dragHint.classList.add("hfg-gone");
 });
 btn.addEventListener("click",function(){
  dragHint.classList.add("hfg-gone");
- if(playing){playing=false;pauseUntil=0;setBtn("▶&nbsp; Keep growing");return;}
+ if(playing){playing=false;pauseUntil=0;setBtn("Keep growing");return;}
  tween=null;
  if(target>=0.999){setTarget(0);growth=0;}
  pausedAt={};pauseUntil=0;playing=true;setBtn("❚❚&nbsp; Pause");
