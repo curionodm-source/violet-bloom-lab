@@ -359,6 +359,38 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
  header nav{grid-column:auto;order:initial;border-top:none;right:12px}
  header nav a{font-size:20px}
 }
+/* Favorites with a heart (approved by Diuli 2026-12-15): saved on the
+   reader's device only, no account. */
+.card{position:relative}
+.fav-heart{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;cursor:pointer;
+ border:2px solid var(--line);background:var(--card);color:var(--grey);font-size:21px;line-height:1;z-index:3;
+ display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s}
+.fav-heart:hover{border-color:#c026d3;color:#c026d3}
+.fav-heart.saved{border-color:transparent;background:linear-gradient(135deg,#9333ea,#c026d3);color:#fff;
+ box-shadow:0 10px 24px #c026d340}
+.fav-heart:active{transform:scale(.9)}
+.fav-save{font-family:var(--font-text);font-size:16px;font-weight:800;cursor:pointer;margin-top:20px;
+ border-radius:999px;padding:13px 26px;border:2.5px solid #c026d3;background:var(--card);color:#c026d3;transition:.15s}
+html[data-theme="dark"] .fav-save{color:#f0abfc;border-color:#f0abfc}
+.fav-save .h{font-size:19px;margin-right:7px}
+.fav-save.saved{background:linear-gradient(90deg,#9333ea,#c026d3);border-color:transparent;color:#fff;
+ box-shadow:0 12px 28px #c026d359}
+.fav-save:active{transform:scale(.96)}
+.fav-hint{font-family:var(--font-text);font-size:13px;color:var(--grey);margin-top:10px}
+#fav-count{background:linear-gradient(135deg,#9333ea,#c026d3);color:#fff;border-radius:999px;
+ padding:1px 9px;margin-left:8px;font-family:var(--font-text);font-size:13px;font-weight:800}
+.fav-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#2a1545;color:#fff;
+ font-family:var(--font-text);font-weight:700;font-size:14.5px;border-radius:999px;padding:13px 22px;
+ box-shadow:0 16px 40px #00000059;transition:.3s;opacity:0;z-index:40;white-space:nowrap;pointer-events:none}
+.fav-toast.show{transform:translate(-50%,0);opacity:1}
+.fav-empty{text-align:center;padding:40px 20px;background:var(--card);border:1.5px dashed var(--line);
+ border-radius:24px;margin-top:26px}
+.fav-empty img{width:96px;height:96px;object-fit:contain;margin-bottom:10px}
+.fav-empty h3{font-size:24px;margin-bottom:6px}
+.fav-empty p{color:var(--grey);font-size:16px;max-width:420px;margin:0 auto 18px;line-height:1.65}
+.fav-empty a{display:inline-block;font-family:var(--font-text);font-weight:800;background:var(--violet);color:#fff;
+ border-radius:999px;padding:12px 24px;text-decoration:none}
+html[data-theme="dark"] .fav-empty a{color:#170830}
 /* ===== How Flowers Grow v3 — interactive highlight (approved 2026-12-15, namespaced) ===== */
 .hfg *{box-sizing:border-box}
 .hfg{max-width:980px;margin:0 auto;padding:18px clamp(16px,5vw,48px) 54px}
@@ -459,7 +491,7 @@ html[data-theme="dark"] .ff-mode.active small{color:#2e1458}
 .ff-verdict{margin:26px 0 16px;text-align:center;font-size:19px;line-height:1.45}
 .ff-verdict b{color:var(--violet)}
 .ff-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ff-card{display:block;background:var(--cream);border:1.5px solid var(--line);border-radius:22px;
+.ff-card{position:relative;display:block;background:var(--cream);border:1.5px solid var(--line);border-radius:22px;
   padding:20px 18px;text-decoration:none;color:var(--ink);transition:.15s}
 html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7,#fff6ff)}
 .ff-card:hover{transform:translateY(-3px);box-shadow:0 20px 44px #7e1fa22b;border-color:var(--lilac)}
@@ -491,7 +523,7 @@ html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <a class="logo" href="index.html"><img class="mark" src="assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></a>
- <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a></nav>
+ <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a><a href="favorites.html">♡ Favorites<span id="fav-count">0</span></a></nav>
  <button id="theme" type="button" aria-label="Switch between light and dark mode">Dark</button>
  <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </header>
@@ -692,6 +724,7 @@ function render(){
     const safety = (isGrow&&f.growSafety)?f.growSafety:f.safety;
     const badgeCls = f.level==="strong"?"badge":(f.level==="early"?"badge early":"badge not");
     return '<a class="ff-card" href="'+href+'">'
+      +'<button type="button" class="fav-heart" data-fav="'+slug+'" data-fav-name="'+f.name+'" aria-pressed="false" aria-label="Save '+f.name+' to favorites">♡</button>'
       +'<div class="ff-medal"><video src="assets/'+f.video+'" poster="assets/'+f.img+'" preload="none" muted loop playsinline data-lazy aria-label="A giant '+f.name.toLowerCase()+' flower turning slowly in 3D, showing every side"></video></div>'
       +'<div class="ff-body"><div class="ff-rank">'+RANKS[i]+'</div>'
       +'<h3>'+f.name+'</h3><div class="ff-latin">'+f.latin+'</div>'
@@ -702,6 +735,7 @@ function render(){
       +'</div></a>';
   }).join("");
   if(io){document.querySelectorAll("#ff-cards video").forEach(function(v){io.observe(v);});}
+  if(window.vblSyncFavs){window.vblSyncFavs();}
 }
 render();
 })();
@@ -721,7 +755,8 @@ render();
   <button type="button" data-filter-evidence="not">Not proven yet</button>
  </div>
  <div class="grid">
-  <article class="card" data-collections="calm teas" data-level="strong" data-search="lavender lavandula angustifolia can lavender calm anxiety? anxiety calm sleep scent oil capsule tea calm & sleep · teas & beautiful drinks">
+  <article class="card" data-collections="calm teas" data-level="strong" data-search="lavender lavandula angustifolia can lavender calm anxiety? anxiety calm sleep scent oil capsule tea calm & sleep · teas & beautiful drinks" data-fav-card="lavender">
+   <button type="button" class="fav-heart" data-fav="lavender" data-fav-name="Lavender" aria-pressed="false" aria-label="Save Lavender to favorites">♡</button>
    <a class="card-media" href="flowers/lavender.html" aria-label="Read the Lavender article"><video class="flower-video" src="assets/lavender-turn-hd-v2.mp4" poster="assets/lavender-v2.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lavender flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Calm & Sleep · Teas & Beautiful Drinks</div>
@@ -732,7 +767,8 @@ render();
     <div class="card-foot"><span class="badge">Stronger evidence</span><a class="readmore" href="flowers/lavender.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="calm teas unproven" data-level="not" data-search="chamomile matricaria chamomilla does chamomile tea really help you sleep? sleep tea anxiety bedtime insomnia calm & sleep · teas & beautiful drinks · beautiful but unproven">
+  <article class="card" data-collections="calm teas unproven" data-level="not" data-search="chamomile matricaria chamomilla does chamomile tea really help you sleep? sleep tea anxiety bedtime insomnia calm & sleep · teas & beautiful drinks · beautiful but unproven" data-fav-card="chamomile">
+   <button type="button" class="fav-heart" data-fav="chamomile" data-fav-name="Chamomile" aria-pressed="false" aria-label="Save Chamomile to favorites">♡</button>
    <a class="card-media" href="flowers/chamomile.html" aria-label="Read the Chamomile article"><video class="flower-video" src="assets/chamomile-turn-hd.mp4" poster="assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Calm & Sleep · Teas & Beautiful Drinks · Beautiful but Unproven</div>
@@ -743,7 +779,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/chamomile.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas body" data-level="strong" data-search="hibiscus sabdariffa gossypiifolia (syn. hibiscus sabdariffa) can hibiscus tea lower blood pressure? tea blood pressure heart roselle teas & beautiful drinks · mood, heart & body">
+  <article class="card" data-collections="teas body" data-level="strong" data-search="hibiscus sabdariffa gossypiifolia (syn. hibiscus sabdariffa) can hibiscus tea lower blood pressure? tea blood pressure heart roselle teas & beautiful drinks · mood, heart & body" data-fav-card="hibiscus">
+   <button type="button" class="fav-heart" data-fav="hibiscus" data-fav-name="Hibiscus" aria-pressed="false" aria-label="Save Hibiscus to favorites">♡</button>
    <a class="card-media" href="flowers/hibiscus.html" aria-label="Read the Hibiscus article"><video class="flower-video" src="assets/hibiscus-turn-hd.mp4" poster="assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Mood, Heart & Body</div>
@@ -754,7 +791,8 @@ render();
     <div class="card-foot"><span class="badge">Stronger evidence</span><a class="readmore" href="flowers/hibiscus.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="calm teas" data-level="early" data-search="passionflower passiflora incarnata can passionflower calm anxiety? anxiety calm sleep tea maracuja calm & sleep · teas & beautiful drinks">
+  <article class="card" data-collections="calm teas" data-level="early" data-search="passionflower passiflora incarnata can passionflower calm anxiety? anxiety calm sleep tea maracuja calm & sleep · teas & beautiful drinks" data-fav-card="passionflower">
+   <button type="button" class="fav-heart" data-fav="passionflower" data-fav-name="Passionflower" aria-pressed="false" aria-label="Save Passionflower to favorites">♡</button>
    <a class="card-media" href="flowers/passionflower.html" aria-label="Read the Passionflower article"><video class="flower-video" src="assets/passionflower-turn-hd.mp4" poster="assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Calm & Sleep · Teas & Beautiful Drinks</div>
@@ -765,7 +803,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/passionflower.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body" data-level="early" data-search="saffron crocus sativus can saffron lift depression? depression mood spice crocus mood, heart & body">
+  <article class="card" data-collections="body" data-level="early" data-search="saffron crocus sativus can saffron lift depression? depression mood spice crocus mood, heart & body" data-fav-card="saffron">
+   <button type="button" class="fav-heart" data-fav="saffron" data-fav-name="Saffron" aria-pressed="false" aria-label="Save Saffron to favorites">♡</button>
    <a class="card-media" href="flowers/saffron.html" aria-label="Read the Saffron article"><video class="flower-video" src="assets/saffron-turn-hd.mp4" poster="assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body</div>
@@ -776,7 +815,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/saffron.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas unproven" data-level="not" data-search="butterfly pea clitoria ternatea is blue butterfly pea tea a health miracle? blue tea colour color miracle teas & beautiful drinks · beautiful but unproven">
+  <article class="card" data-collections="teas unproven" data-level="not" data-search="butterfly pea clitoria ternatea is blue butterfly pea tea a health miracle? blue tea colour color miracle teas & beautiful drinks · beautiful but unproven" data-fav-card="butterfly-pea">
+   <button type="button" class="fav-heart" data-fav="butterfly-pea" data-fav-name="Butterfly Pea" aria-pressed="false" aria-label="Save Butterfly Pea to favorites">♡</button>
    <a class="card-media" href="flowers/butterfly-pea.html" aria-label="Read the Butterfly Pea article"><video class="flower-video" src="assets/butterfly-pea-turn-hd.mp4" poster="assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Beautiful but Unproven</div>
@@ -787,7 +827,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/butterfly-pea.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body" data-level="early" data-search="rose hip rosa canina can rose hip powder ease joint pain? joint pain osteoarthritis powder fruit mood, heart & body">
+  <article class="card" data-collections="body" data-level="early" data-search="rose hip rosa canina can rose hip powder ease joint pain? joint pain osteoarthritis powder fruit mood, heart & body" data-fav-card="rose-hip">
+   <button type="button" class="fav-heart" data-fav="rose-hip" data-fav-name="Rose Hip" aria-pressed="false" aria-label="Save Rose Hip to favorites">♡</button>
    <a class="card-media" href="flowers/rose-hip.html" aria-label="Read the Rose Hip article"><video class="flower-video" src="assets/rose-hip-turn-hd.mp4" poster="assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body</div>
@@ -798,7 +839,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/rose-hip.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas body" data-level="early" data-search="elderflower sambucus nigra does elder help with colds and flu? elderberry cold flu tea cordial teas & beautiful drinks · mood, heart & body">
+  <article class="card" data-collections="teas body" data-level="early" data-search="elderflower sambucus nigra does elder help with colds and flu? elderberry cold flu tea cordial teas & beautiful drinks · mood, heart & body" data-fav-card="elderflower">
+   <button type="button" class="fav-heart" data-fav="elderflower" data-fav-name="Elderflower" aria-pressed="false" aria-label="Save Elderflower to favorites">♡</button>
    <a class="card-media" href="flowers/elderflower.html" aria-label="Read the Elderflower article"><video class="flower-video" src="assets/elderflower-turn-hd.mp4" poster="assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Mood, Heart & Body</div>
@@ -809,7 +851,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/elderflower.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="calm teas" data-level="early" data-search="sweet violet viola odorata can sweet violet help you sleep? sleep insomnia syrup scent violet calm calm & sleep · teas & beautiful drinks">
+  <article class="card" data-collections="calm teas" data-level="early" data-search="sweet violet viola odorata can sweet violet help you sleep? sleep insomnia syrup scent violet calm calm & sleep · teas & beautiful drinks" data-fav-card="violet">
+   <button type="button" class="fav-heart" data-fav="violet" data-fav-name="Sweet Violet" aria-pressed="false" aria-label="Save Sweet Violet to favorites">♡</button>
    <a class="card-media" href="flowers/violet.html" aria-label="Read the Sweet Violet article"><video class="flower-video" src="assets/violet-turn-hd.mp4" poster="assets/violet.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant sweet violet flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Calm & Sleep · Teas & Beautiful Drinks</div>
@@ -820,7 +863,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/violet.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body teas" data-level="early" data-search="calendula calendula officinalis can calendula help wounds heal? wound skin healing ointment marigold petals mood, heart & body · teas & beautiful drinks">
+  <article class="card" data-collections="body teas" data-level="early" data-search="calendula calendula officinalis can calendula help wounds heal? wound skin healing ointment marigold petals mood, heart & body · teas & beautiful drinks" data-fav-card="calendula">
+   <button type="button" class="fav-heart" data-fav="calendula" data-fav-name="Calendula" aria-pressed="false" aria-label="Save Calendula to favorites">♡</button>
    <a class="card-media" href="flowers/calendula.html" aria-label="Read the Calendula article"><video class="flower-video" src="assets/calendula-turn-hd.mp4" poster="assets/calendula.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant calendula flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body · Teas & Beautiful Drinks</div>
@@ -831,7 +875,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/calendula.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body teas" data-level="early" data-search="echinacea echinacea purpurea can echinacea stop a cold? cold flu immune coneflower respiratory tea mood, heart & body · teas & beautiful drinks">
+  <article class="card" data-collections="body teas" data-level="early" data-search="echinacea echinacea purpurea can echinacea stop a cold? cold flu immune coneflower respiratory tea mood, heart & body · teas & beautiful drinks" data-fav-card="echinacea">
+   <button type="button" class="fav-heart" data-fav="echinacea" data-fav-name="Echinacea" aria-pressed="false" aria-label="Save Echinacea to favorites">♡</button>
    <a class="card-media" href="flowers/echinacea.html" aria-label="Read the Echinacea article"><video class="flower-video" src="assets/echinacea-turn-hd.mp4" poster="assets/echinacea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant echinacea flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body · Teas & Beautiful Drinks</div>
@@ -842,7 +887,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/echinacea.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas unproven" data-level="not" data-search="cornflower centaurea cyanus can cornflower soothe tired eyes? blue tea eyes cornflower field petals teas & beautiful drinks · beautiful but unproven">
+  <article class="card" data-collections="teas unproven" data-level="not" data-search="cornflower centaurea cyanus can cornflower soothe tired eyes? blue tea eyes cornflower field petals teas & beautiful drinks · beautiful but unproven" data-fav-card="cornflower">
+   <button type="button" class="fav-heart" data-fav="cornflower" data-fav-name="Cornflower" aria-pressed="false" aria-label="Save Cornflower to favorites">♡</button>
    <a class="card-media" href="flowers/cornflower.html" aria-label="Read the Cornflower article"><video class="flower-video" src="assets/cornflower-turn-hd-v2.mp4" poster="assets/cornflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant cornflower flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Beautiful but Unproven</div>
@@ -853,7 +899,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/cornflower.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas unproven" data-level="not" data-search="dandelion taraxacum officinale does dandelion detox your liver? detox liver tea root leaves weed salad teas & beautiful drinks · beautiful but unproven">
+  <article class="card" data-collections="teas unproven" data-level="not" data-search="dandelion taraxacum officinale does dandelion detox your liver? detox liver tea root leaves weed salad teas & beautiful drinks · beautiful but unproven" data-fav-card="dandelion">
+   <button type="button" class="fav-heart" data-fav="dandelion" data-fav-name="Dandelion" aria-pressed="false" aria-label="Save Dandelion to favorites">♡</button>
    <a class="card-media" href="flowers/dandelion.html" aria-label="Read the Dandelion article"><video class="flower-video" src="assets/dandelion-turn-hd.mp4" poster="assets/dandelion.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant dandelion flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Beautiful but Unproven</div>
@@ -864,7 +911,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/dandelion.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="calm unproven" data-level="not" data-search="valerian valeriana officinalis does valerian really help you sleep? sleep insomnia root anxiety sedative calm & sleep · beautiful but unproven">
+  <article class="card" data-collections="calm unproven" data-level="not" data-search="valerian valeriana officinalis does valerian really help you sleep? sleep insomnia root anxiety sedative calm & sleep · beautiful but unproven" data-fav-card="valerian">
+   <button type="button" class="fav-heart" data-fav="valerian" data-fav-name="Valerian" aria-pressed="false" aria-label="Save Valerian to favorites">♡</button>
    <a class="card-media" href="flowers/valerian.html" aria-label="Read the Valerian article"><video class="flower-video" src="assets/valerian-turn-hd-v2.mp4" poster="assets/valerian.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant valerian flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Calm & Sleep · Beautiful but Unproven</div>
@@ -875,7 +923,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/valerian.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas unproven" data-level="not" data-search="chrysanthemum chrysanthemum × morifolium is chrysanthemum tea good for your eyes? tea eyes cooling fever ju hua mum teas & beautiful drinks · beautiful but unproven">
+  <article class="card" data-collections="teas unproven" data-level="not" data-search="chrysanthemum chrysanthemum × morifolium is chrysanthemum tea good for your eyes? tea eyes cooling fever ju hua mum teas & beautiful drinks · beautiful but unproven" data-fav-card="chrysanthemum">
+   <button type="button" class="fav-heart" data-fav="chrysanthemum" data-fav-name="Chrysanthemum" aria-pressed="false" aria-label="Save Chrysanthemum to favorites">♡</button>
    <a class="card-media" href="flowers/chrysanthemum.html" aria-label="Read the Chrysanthemum article"><video class="flower-video" src="assets/chrysanthemum-turn-hd.mp4" poster="assets/chrysanthemum.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chrysanthemum flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Beautiful but Unproven</div>
@@ -886,7 +935,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/chrysanthemum.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body" data-level="strong" data-search="st john's wort hypericum perforatum can st john's wort help depression? depression mood hypericum interactions dziurawiec mood, heart & body">
+  <article class="card" data-collections="body" data-level="strong" data-search="st john's wort hypericum perforatum can st john's wort help depression? depression mood hypericum interactions dziurawiec mood, heart & body" data-fav-card="st-johns-wort">
+   <button type="button" class="fav-heart" data-fav="st-johns-wort" data-fav-name="St John's Wort" aria-pressed="false" aria-label="Save St John's Wort to favorites">♡</button>
    <a class="card-media" href="flowers/st-johns-wort.html" aria-label="Read the St John's Wort article"><video class="flower-video" src="assets/st-johns-wort-turn-hd-v2.mp4" poster="assets/st-johns-wort.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant st john's wort flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body</div>
@@ -897,7 +947,8 @@ render();
     <div class="card-foot"><span class="badge">Stronger evidence</span><a class="readmore" href="flowers/st-johns-wort.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body teas" data-level="early" data-search="nasturtium tropaeolum majus can nasturtium help prevent bladder infections? bladder uti cystitis peppery edible flower salad mood, heart & body · teas & beautiful drinks">
+  <article class="card" data-collections="body teas" data-level="early" data-search="nasturtium tropaeolum majus can nasturtium help prevent bladder infections? bladder uti cystitis peppery edible flower salad mood, heart & body · teas & beautiful drinks" data-fav-card="nasturtium">
+   <button type="button" class="fav-heart" data-fav="nasturtium" data-fav-name="Nasturtium" aria-pressed="false" aria-label="Save Nasturtium to favorites">♡</button>
    <a class="card-media" href="flowers/nasturtium.html" aria-label="Read the Nasturtium article"><video class="flower-video" src="assets/nasturtium-turn-hd-v2.mp4" poster="assets/nasturtium.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant nasturtium flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body · Teas & Beautiful Drinks</div>
@@ -908,7 +959,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/nasturtium.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body" data-level="strong" data-search="sunflower helianthus annuus are sunflower seeds really that healthy? seeds vitamin e oil snack nutrition mood, heart & body">
+  <article class="card" data-collections="body" data-level="strong" data-search="sunflower helianthus annuus are sunflower seeds really that healthy? seeds vitamin e oil snack nutrition mood, heart & body" data-fav-card="sunflower">
+   <button type="button" class="fav-heart" data-fav="sunflower" data-fav-name="Sunflower" aria-pressed="false" aria-label="Save Sunflower to favorites">♡</button>
    <a class="card-media" href="flowers/sunflower.html" aria-label="Read the Sunflower article"><video class="flower-video" src="assets/sunflower-turn-hd-v2.mp4" poster="assets/sunflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant sunflower flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body</div>
@@ -919,7 +971,8 @@ render();
     <div class="card-foot"><span class="badge">Stronger evidence</span><a class="readmore" href="flowers/sunflower.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="calm teas" data-level="early" data-search="lemon balm melissa officinalis can lemon balm calm anxiety? anxiety calm sleep tea melissa lemon calm & sleep · teas & beautiful drinks">
+  <article class="card" data-collections="calm teas" data-level="early" data-search="lemon balm melissa officinalis can lemon balm calm anxiety? anxiety calm sleep tea melissa lemon calm & sleep · teas & beautiful drinks" data-fav-card="lemon-balm">
+   <button type="button" class="fav-heart" data-fav="lemon-balm" data-fav-name="Lemon Balm" aria-pressed="false" aria-label="Save Lemon Balm to favorites">♡</button>
    <a class="card-media" href="flowers/lemon-balm.html" aria-label="Read the Lemon Balm article"><video class="flower-video" src="assets/lemon-balm-turn-hd.mp4" poster="assets/lemon-balm.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lemon balm flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Calm & Sleep · Teas & Beautiful Drinks</div>
@@ -930,7 +983,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/lemon-balm.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas calm" data-level="early" data-search="damask rose rosa × damascena can the scent of roses ease anxiety? rose anxiety scent aromatherapy sleep petals teas & beautiful drinks · calm & sleep">
+  <article class="card" data-collections="teas calm" data-level="early" data-search="damask rose rosa × damascena can the scent of roses ease anxiety? rose anxiety scent aromatherapy sleep petals teas & beautiful drinks · calm & sleep" data-fav-card="damask-rose">
+   <button type="button" class="fav-heart" data-fav="damask-rose" data-fav-name="Damask Rose" aria-pressed="false" aria-label="Save Damask Rose to favorites">♡</button>
    <a class="card-media" href="flowers/damask-rose.html" aria-label="Read the Damask Rose article"><video class="flower-video" src="assets/damask-rose-turn-hd.mp4" poster="assets/damask-rose.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant damask rose flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Calm & Sleep</div>
@@ -941,7 +995,8 @@ render();
     <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="flowers/damask-rose.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="body unproven" data-level="not" data-search="hawthorn crataegus monogyna is hawthorn good for the heart? heart blood pressure haw berries glog mood, heart & body · beautiful but unproven">
+  <article class="card" data-collections="body unproven" data-level="not" data-search="hawthorn crataegus monogyna is hawthorn good for the heart? heart blood pressure haw berries glog mood, heart & body · beautiful but unproven" data-fav-card="hawthorn">
+   <button type="button" class="fav-heart" data-fav="hawthorn" data-fav-name="Hawthorn" aria-pressed="false" aria-label="Save Hawthorn to favorites">♡</button>
    <a class="card-media" href="flowers/hawthorn.html" aria-label="Read the Hawthorn article"><video class="flower-video" src="assets/hawthorn-turn-hd.mp4" poster="assets/hawthorn.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hawthorn flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Mood, Heart & Body · Beautiful but Unproven</div>
@@ -952,7 +1007,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/hawthorn.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="teas unproven" data-level="not" data-search="mallow malva sylvestris can mallow tea soothe a dry cough? cough throat tea mucilage slaz teas & beautiful drinks · beautiful but unproven">
+  <article class="card" data-collections="teas unproven" data-level="not" data-search="mallow malva sylvestris can mallow tea soothe a dry cough? cough throat tea mucilage slaz teas & beautiful drinks · beautiful but unproven" data-fav-card="mallow">
+   <button type="button" class="fav-heart" data-fav="mallow" data-fav-name="Mallow" aria-pressed="false" aria-label="Save Mallow to favorites">♡</button>
    <a class="card-media" href="flowers/mallow.html" aria-label="Read the Mallow article"><video class="flower-video" src="assets/mallow-turn-hd.mp4" poster="assets/mallow.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant mallow flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Teas & Beautiful Drinks · Beautiful but Unproven</div>
@@ -963,7 +1019,8 @@ render();
     <div class="card-foot"><span class="badge not">Not proven yet</span><a class="readmore" href="flowers/mallow.html">Read →</a></div>
    </div>
   </article>
-  <article class="card" data-collections="unproven" data-level="not" data-search="hydrangea hydrangea macrophylla is hydrangea a healing flower? blue pink soil ph poisonous toxic garden beautiful but unproven">
+  <article class="card" data-collections="unproven" data-level="not" data-search="hydrangea hydrangea macrophylla is hydrangea a healing flower? blue pink soil ph poisonous toxic garden beautiful but unproven" data-fav-card="hydrangea">
+   <button type="button" class="fav-heart" data-fav="hydrangea" data-fav-name="Hydrangea" aria-pressed="false" aria-label="Save Hydrangea to favorites">♡</button>
    <a class="card-media" href="flowers/hydrangea.html" aria-label="Read the Hydrangea article"><video class="flower-video" src="assets/hydrangea-turn-hd.mp4" poster="assets/hydrangea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hydrangea flower turning slowly in 3D, showing every side"></video></a>
    <div class="card-body">
     <div class="cat">Beautiful but Unproven</div>
@@ -1054,6 +1111,42 @@ burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.c
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
+/* Favorites: heart on articles and cards, saved on this device only. */
+let vblFavs=[];try{vblFavs=JSON.parse(localStorage.getItem('vbl-favorites')||'[]');}catch(e){vblFavs=[];}
+if(!Array.isArray(vblFavs))vblFavs=[];
+function vblSaveFavs(){try{localStorage.setItem('vbl-favorites',JSON.stringify(vblFavs));}catch(e){}}
+let vblToastTimer;
+function vblToast(msg){let t=document.querySelector('.fav-toast');
+ if(!t){t=document.createElement('div');t.className='fav-toast';t.setAttribute('role','status');document.body.appendChild(t);}
+ t.textContent=msg;t.classList.add('show');clearTimeout(vblToastTimer);
+ vblToastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+function vblSyncFavs(){
+ document.querySelectorAll('[data-fav]').forEach(b=>{
+  const saved=vblFavs.includes(b.dataset.fav);
+  b.classList.toggle('saved',saved);b.setAttribute('aria-pressed',saved);
+  const name=b.dataset.favName||'this flower';
+  b.setAttribute('aria-label',(saved?'Remove ':'Save ')+name+(saved?' from favorites':' to favorites'));
+  if(b.classList.contains('fav-heart'))b.textContent=saved?'♥':'♡';
+  if(b.classList.contains('fav-save')){const h=b.querySelector('.h'),tx=b.querySelector('.fav-save-text');
+   if(h)h.textContent=saved?'♥':'♡';if(tx)tx.textContent=saved?'Saved in your favorites':'Save to favorites';}});
+ const c=document.getElementById('fav-count');if(c)c.textContent=vblFavs.length;
+ const grid=document.getElementById('fav-grid');
+ if(grid){let shown=0;grid.querySelectorAll('.card').forEach(card=>{
+   const ok=vblFavs.includes(card.dataset.favCard);
+   card.style.display=ok?'':'none';if(ok)shown++;});
+  const empty=document.getElementById('fav-empty');if(empty)empty.style.display=shown?'none':'block';
+  const sub=document.getElementById('fav-sub');
+  if(sub)sub.textContent=shown?(shown===1?'One flower you loved, saved on this device.':'Your '+shown+' loved flowers, saved on this device.')
+   :'Saved on this device, no account needed. Tap the heart again to remove.';}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?e.target.closest('[data-fav]'):null;if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ const slug=b.dataset.fav,i=vblFavs.indexOf(slug);
+ if(i>=0){vblFavs.splice(i,1);vblToast('Removed from favorites');}
+ else{vblFavs.push(slug);vblToast('Saved to your favorites 💜');}
+ vblSaveFavs();vblSyncFavs();});
+window.vblSyncFavs=vblSyncFavs;
+vblSyncFavs();
 </script><script>
 /* How Flowers Grow: load the interactive scene only when it nears the screen */
 (function(){var sec=document.getElementById('how-flowers-grow');if(!sec)return;var done=false;

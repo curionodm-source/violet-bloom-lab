@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"→";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -351,12 +359,44 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
  header nav{grid-column:auto;order:initial;border-top:none;right:12px}
  header nav a{font-size:20px}
 }
+/* Favorites with a heart (approved by Diuli 2026-12-15): saved on the
+   reader's device only, no account. */
+.card{position:relative}
+.fav-heart{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;cursor:pointer;
+ border:2px solid var(--line);background:var(--card);color:var(--grey);font-size:21px;line-height:1;z-index:3;
+ display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s}
+.fav-heart:hover{border-color:#c026d3;color:#c026d3}
+.fav-heart.saved{border-color:transparent;background:linear-gradient(135deg,#9333ea,#c026d3);color:#fff;
+ box-shadow:0 10px 24px #c026d340}
+.fav-heart:active{transform:scale(.9)}
+.fav-save{font-family:var(--font-text);font-size:16px;font-weight:800;cursor:pointer;margin-top:20px;
+ border-radius:999px;padding:13px 26px;border:2.5px solid #c026d3;background:var(--card);color:#c026d3;transition:.15s}
+html[data-theme="dark"] .fav-save{color:#f0abfc;border-color:#f0abfc}
+.fav-save .h{font-size:19px;margin-right:7px}
+.fav-save.saved{background:linear-gradient(90deg,#9333ea,#c026d3);border-color:transparent;color:#fff;
+ box-shadow:0 12px 28px #c026d359}
+.fav-save:active{transform:scale(.96)}
+.fav-hint{font-family:var(--font-text);font-size:13px;color:var(--grey);margin-top:10px}
+#fav-count{background:linear-gradient(135deg,#9333ea,#c026d3);color:#fff;border-radius:999px;
+ padding:1px 9px;margin-left:8px;font-family:var(--font-text);font-size:13px;font-weight:800}
+.fav-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#2a1545;color:#fff;
+ font-family:var(--font-text);font-weight:700;font-size:14.5px;border-radius:999px;padding:13px 22px;
+ box-shadow:0 16px 40px #00000059;transition:.3s;opacity:0;z-index:40;white-space:nowrap;pointer-events:none}
+.fav-toast.show{transform:translate(-50%,0);opacity:1}
+.fav-empty{text-align:center;padding:40px 20px;background:var(--card);border:1.5px dashed var(--line);
+ border-radius:24px;margin-top:26px}
+.fav-empty img{width:96px;height:96px;object-fit:contain;margin-bottom:10px}
+.fav-empty h3{font-size:24px;margin-bottom:6px}
+.fav-empty p{color:var(--grey);font-size:16px;max-width:420px;margin:0 auto 18px;line-height:1.65}
+.fav-empty a{display:inline-block;font-family:var(--font-text);font-weight:800;background:var(--violet);color:#fff;
+ border-radius:999px;padding:12px 24px;text-decoration:none}
+html[data-theme="dark"] .fav-empty a{color:#170830}
 </style></head><body>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <a class="logo" href="index.html"><img class="mark" src="assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></a>
- <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a></nav>
+ <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a><a href="favorites.html">♡ Favorites<span id="fav-count">0</span></a></nav>
  <button id="theme" type="button" aria-label="Switch between light and dark mode">Dark</button>
  <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </header>
@@ -430,12 +470,47 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+/* Favorites: heart on articles and cards, saved on this device only. */
+let vblFavs=[];try{vblFavs=JSON.parse(localStorage.getItem('vbl-favorites')||'[]');}catch(e){vblFavs=[];}
+if(!Array.isArray(vblFavs))vblFavs=[];
+function vblSaveFavs(){try{localStorage.setItem('vbl-favorites',JSON.stringify(vblFavs));}catch(e){}}
+let vblToastTimer;
+function vblToast(msg){let t=document.querySelector('.fav-toast');
+ if(!t){t=document.createElement('div');t.className='fav-toast';t.setAttribute('role','status');document.body.appendChild(t);}
+ t.textContent=msg;t.classList.add('show');clearTimeout(vblToastTimer);
+ vblToastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+function vblSyncFavs(){
+ document.querySelectorAll('[data-fav]').forEach(b=>{
+  const saved=vblFavs.includes(b.dataset.fav);
+  b.classList.toggle('saved',saved);b.setAttribute('aria-pressed',saved);
+  const name=b.dataset.favName||'this flower';
+  b.setAttribute('aria-label',(saved?'Remove ':'Save ')+name+(saved?' from favorites':' to favorites'));
+  if(b.classList.contains('fav-heart'))b.textContent=saved?'♥':'♡';
+  if(b.classList.contains('fav-save')){const h=b.querySelector('.h'),tx=b.querySelector('.fav-save-text');
+   if(h)h.textContent=saved?'♥':'♡';if(tx)tx.textContent=saved?'Saved in your favorites':'Save to favorites';}});
+ const c=document.getElementById('fav-count');if(c)c.textContent=vblFavs.length;
+ const grid=document.getElementById('fav-grid');
+ if(grid){let shown=0;grid.querySelectorAll('.card').forEach(card=>{
+   const ok=vblFavs.includes(card.dataset.favCard);
+   card.style.display=ok?'':'none';if(ok)shown++;});
+  const empty=document.getElementById('fav-empty');if(empty)empty.style.display=shown?'none':'block';
+  const sub=document.getElementById('fav-sub');
+  if(sub)sub.textContent=shown?(shown===1?'One flower you loved, saved on this device.':'Your '+shown+' loved flowers, saved on this device.')
+   :'Saved on this device, no account needed. Tap the heart again to remove.';}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?e.target.closest('[data-fav]'):null;if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ const slug=b.dataset.fav,i=vblFavs.indexOf(slug);
+ if(i>=0){vblFavs.splice(i,1);vblToast('Removed from favorites');}
+ else{vblFavs.push(slug);vblToast('Saved to your favorites 💜');}
+ vblSaveFavs();vblSyncFavs();});
+window.vblSyncFavs=vblSyncFavs;
+vblSyncFavs();
+</script></body></html>
