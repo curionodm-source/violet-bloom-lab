@@ -312,13 +312,53 @@ html:not([data-theme="dark"]) .search{border:1.5px solid #c084fc;background:#fff
 html:not([data-theme="dark"]) button{border-color:#c084fc;color:#7e1fa2;background:#fff7ed}
 html:not([data-theme="dark"]) .ornament{color:#d97706}
 html:not([data-theme="dark"]) .sourcebox{background:#f3e8ff;border:1.5px solid #c084fc}
+
+/* Header v2 with hamburger menu (approved by Diuli 2026-12-15, clean preview). */
+header{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:10px clamp(14px,5vw,56px);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+html:not([data-theme="dark"]) header{background:linear-gradient(90deg,#fff7ede8,#f3e8ffe8 55%,#fdf2f8e8)}
+html[data-theme="dark"] header{background:linear-gradient(90deg,#1d0b3de8,#2e1458e8 55%,#3b0f4fe8);border-bottom:2px solid #f5d76e;box-shadow:0 14px 36px #00000055}
+header .logo{gap:9px;min-width:0}
+header .mark{width:44px;height:44px;filter:drop-shadow(0 8px 14px #7e1fa240)}
+header .logo>span{white-space:nowrap}
+header .logo em{background:linear-gradient(90deg,#7e1fa2,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] header .logo em{background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#theme{flex:none;white-space:nowrap;padding:9px 15px;font-weight:800;border:none;box-shadow:0 12px 28px #7e1fa240}
+html:not([data-theme="dark"]) #theme{background:linear-gradient(90deg,#7e1fa2,#a21caf);color:#fff}
+html[data-theme="dark"] #theme{background:linear-gradient(90deg,#f2b705,#f5d76e);color:#2b0a4e}
+#burger{flex:none;width:44px;height:44px;border:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 12px 28px #7e1fa240}
+html:not([data-theme="dark"]) #burger{background:linear-gradient(135deg,#7e1fa2,#ec4899)}
+html[data-theme="dark"] #burger{background:linear-gradient(135deg,#f2b705,#f5d76e)}
+#burger svg{width:22px;height:22px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
+html[data-theme="dark"] #burger svg{stroke:#2b0a4e}
+#burger .icon-close{display:none}
+header.menu-open #burger .icon-open{display:none}
+header.menu-open #burger .icon-close{display:block}
+header nav{position:absolute;top:calc(100% + 10px);right:clamp(12px,4vw,44px);width:min(320px,calc(100vw - 24px));flex-direction:column;gap:2px;padding:10px;border-radius:24px;display:none;z-index:30;overflow:visible}
+html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #e9d5ff;box-shadow:0 30px 64px #7e1fa238}
+html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
+header.menu-open nav{display:flex}
+header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
+header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
+html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
+html[data-theme="dark"] header nav a{color:#f5f0ff}
+html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
+@media(max-width:850px){
+ header{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:10px 14px}
+ header .logo{font-size:19px;gap:8px}
+ header .mark{width:42px;height:42px}
+ #theme{padding:8px 13px;font-size:13.5px}
+ header nav{grid-column:auto;order:initial;border-top:none;right:12px}
+ header nav a{font-size:20px}
+}
 </style></head><body>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <a class="logo" href="index.html"><img class="mark" src="assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></a>
- <nav><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a></nav>
+ <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a></nav>
  <button id="theme" type="button" aria-label="Switch between light and dark mode">Dark</button>
+ <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </header>
 
 <main id="main">
@@ -640,4 +680,12 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script></body></html>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+const hdr=document.querySelector('header'),burger=document.getElementById('burger');
+if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
+burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
+document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
+</script>
+</body></html>
