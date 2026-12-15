@@ -5,12 +5,12 @@
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-<title>Mood, Heart & Body — Violet Bloom Lab</title>
+<title>Mood, Heart & Body guide — Violet Bloom Lab</title>
 <meta name="description" content="Flowers studied for mood, blood pressure, joints and seasonal illness — with the limits shown.">
 <link rel="canonical" href="https://violet-bloom-lab.pages.dev/collections/body.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Violet Bloom Lab">
-<meta property="og:title" content="Mood, Heart & Body — Violet Bloom Lab">
+<meta property="og:title" content="Mood, Heart & Body guide — Violet Bloom Lab">
 <meta property="og:description" content="Flowers studied for mood, blood pressure, joints and seasonal illness — with the limits shown.">
 <meta property="og:url" content="https://violet-bloom-lab.pages.dev/collections/body.html">
 <meta property="og:image" content="https://violet-bloom-lab.pages.dev/assets/violet.webp">
@@ -250,6 +250,25 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
  header nav{grid-column:1/-1;order:3;justify-content:space-between;gap:12px;padding:8px 2px 2px;border-top:1px solid var(--line)}
  header nav a{font-size:15px}
 }
+
+.card{position:relative;cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.guide-q{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,3.6vw,34px);line-height:1.3;color:var(--violet);max-width:24em;margin:14px 0 4px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.choice{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:var(--grey);line-height:1.6;font-size:15.5px}
+.choice b{display:block;font-family:var(--font-text);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.choice strong{display:block;font-family:var(--font-display);font-size:24px;color:var(--ink);margin-bottom:6px}
+.choice span{display:block;margin-top:10px;font-weight:800;color:var(--violet)}
+a.crow{text-decoration:none;color:var(--ink)}
+.crow video{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--goldsoft);background:#150826}
+.crow{grid-template-columns:150px 1fr auto}
+.crow .go{font-weight:800;color:var(--violet);white-space:nowrap}
+.mistake{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid #d8a7ad;border-radius:20px;padding:22px;color:var(--grey);line-height:1.65}
+.mistake b{color:var(--ink)}
+.guide-cta{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--grey);line-height:1.6;margin-top:16px}
+.guide-cta strong{display:block;font-family:var(--font-display);font-size:23px;color:var(--ink)}
+.guide-cta span{font-weight:800;color:var(--violet)}
+@media(max-width:850px){.crow{grid-template-columns:110px 1fr}.crow video{width:110px;height:110px}.crow .go{grid-column:2}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
@@ -264,15 +283,24 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
 <main id="main">
 <section>
  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="index.html">Collections</a> › Mood, Heart & Body</nav>
- <div class="kicker" style="margin-top:26px">COLLECTION 03</div>
- <h2>Mood, Heart & Body, compared</h2>
- <p class="sub">Flowers studied for mood, blood pressure, joints and seasonal illness — with the limits shown.</p>
- <div class="compare">
-  <article class="crow"><img src="../assets/hibiscus.webp" alt="Hibiscus flower"><div><h3><a href="../flowers/hibiscus.html">Hibiscus</a></h3><div class="meta">Roselle calyx · Tea / extract</div><p><i>Can hibiscus tea lower blood pressure?</i> Probably a little — modest support from 17 trials, clearest when pressure starts high.</p></div><span class="badge">Stronger evidence</span></article>
-  <article class="crow"><img src="../assets/saffron.webp" alt="Saffron flower"><div><h3><a href="../flowers/saffron.html">Saffron</a></h3><div class="meta">Stigmas (threads) · Supplement / food</div><p><i>Can saffron lift depression?</i> Promising trial results, but not settled science.</p></div><span class="badge early">Promising, but early</span></article>
-  <article class="crow"><img src="../assets/rose-hip.webp" alt="Rose Hip flower"><div><h3><a href="../flowers/rose-hip.html">Rose Hip</a></h3><div class="meta">Fruit (the hip) · Powder / tea</div><p><i>Can rose hip powder ease joint pain?</i> Pain scores improved, but every trial was maker-funded.</p></div><span class="badge early">Promising, but early</span></article>
-  <article class="crow"><img src="../assets/elderflower.webp" alt="Elderflower flower"><div><h3><a href="../flowers/elderflower.html">Elderflower</a></h3><div class="meta">Berry studied; flower for drinks · Elderberry / flower cordial</div><p><i>Does elder help with colds and flu?</i> Careful: the studies are mostly elderberry, not the flower.</p></div><span class="badge early">Promising, but early</span></article>
+ <div class="kicker" style="margin-top:26px">COLLECTION GUIDE</div>
+ <h2>Mood, Heart & Body</h2>
+ <p class="guide-q">Mood, heart, joints or colds — which flower matches your goal?</p>
+ <p class="sub">This guide exists to help you choose between these flowers. Each flower's full story, safety and source live in its own article — tap any card or row to open it.</p>
+ <div class="choices">
+  <a class="choice" href="../flowers/hibiscus.html"><b>If you want</b><strong>Blood pressure</strong>Roselle hibiscus tea or extract has the strongest evidence here: a modest drop, clearest when pressure starts high.<span>Read the Hibiscus article →</span></a>
+  <a class="choice" href="../flowers/saffron.html"><b>If you want</b><strong>Mood</strong>Saffron threads showed promising depression results in trials — promising, not settled, and never a substitute for care.<span>Read the Saffron article →</span></a>
+  <a class="choice" href="../flowers/rose-hip.html"><b>If you want</b><strong>Joint pain</strong>Rose hip powder improved osteoarthritis pain scores, but every trial was maker-funded.<span>Read the Rose Hip article →</span></a>
+  <a class="choice" href="../flowers/elderflower.html"><b>If you want</b><strong>Colds and flu</strong>Careful: the preliminary evidence is elderberry fruit. Elderflower tea is a different part of the same tree.<span>Read the Elderflower article →</span></a>
  </div>
+ <h2 style="margin-top:44px">Side by side</h2>
+ <div class="compare">
+  <a class="crow" href="../flowers/hibiscus.html"><video src="../assets/hibiscus-turn-hd.mp4" poster="../assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly"></video><div><h3>Hibiscus</h3><div class="meta">Roselle calyx · Tea / extract</div><p><i>Can hibiscus tea lower blood pressure?</i> Probably a little — modest support from 17 trials, clearest when pressure starts high.</p></div><span class="badge">Stronger evidence</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/saffron.html"><video src="../assets/saffron-turn-hd.mp4" poster="../assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly"></video><div><h3>Saffron</h3><div class="meta">Stigmas (threads) · Supplement / food</div><p><i>Can saffron lift depression?</i> Promising trial results, but not settled science.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/rose-hip.html"><video src="../assets/rose-hip-turn-hd.mp4" poster="../assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly"></video><div><h3>Rose Hip</h3><div class="meta">Fruit (the hip) · Powder / tea</div><p><i>Can rose hip powder ease joint pain?</i> Pain scores improved, but every trial was maker-funded.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/elderflower.html"><video src="../assets/elderflower-turn-hd.mp4" poster="../assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly"></video><div><h3>Elderflower</h3><div class="meta">Berry studied; flower for drinks · Elderberry / flower cordial</div><p><i>Does elder help with colds and flu?</i> Careful: the studies are mostly elderberry, not the flower.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
+ </div>
+ <div class="mistake"><b>Watch out.</b> The common mistake: ignoring the plant part. Saffron threads, hibiscus calyx, rose hip fruit and elderberry are not interchangeable with a pretty flower tea.</div>
  <div class="takeaway"><b>Reader's takeaway:</b> The plant part matters: saffron threads, hibiscus calyx, rose hip fruit and elderberry are not interchangeable with a pretty flower tea.</div>
 </section>
 </main>

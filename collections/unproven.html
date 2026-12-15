@@ -5,12 +5,12 @@
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-<title>Beautiful but Unproven — Violet Bloom Lab</title>
+<title>Beautiful but Unproven guide — Violet Bloom Lab</title>
 <meta name="description" content="Beloved claims that tradition repeats and science has not confirmed yet. We say so, kindly and clearly.">
 <link rel="canonical" href="https://violet-bloom-lab.pages.dev/collections/unproven.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Violet Bloom Lab">
-<meta property="og:title" content="Beautiful but Unproven — Violet Bloom Lab">
+<meta property="og:title" content="Beautiful but Unproven guide — Violet Bloom Lab">
 <meta property="og:description" content="Beloved claims that tradition repeats and science has not confirmed yet. We say so, kindly and clearly.">
 <meta property="og:url" content="https://violet-bloom-lab.pages.dev/collections/unproven.html">
 <meta property="og:image" content="https://violet-bloom-lab.pages.dev/assets/violet.webp">
@@ -250,6 +250,25 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
  header nav{grid-column:1/-1;order:3;justify-content:space-between;gap:12px;padding:8px 2px 2px;border-top:1px solid var(--line)}
  header nav a{font-size:15px}
 }
+
+.card{position:relative;cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.guide-q{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,3.6vw,34px);line-height:1.3;color:var(--violet);max-width:24em;margin:14px 0 4px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.choice{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:var(--grey);line-height:1.6;font-size:15.5px}
+.choice b{display:block;font-family:var(--font-text);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.choice strong{display:block;font-family:var(--font-display);font-size:24px;color:var(--ink);margin-bottom:6px}
+.choice span{display:block;margin-top:10px;font-weight:800;color:var(--violet)}
+a.crow{text-decoration:none;color:var(--ink)}
+.crow video{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--goldsoft);background:#150826}
+.crow{grid-template-columns:150px 1fr auto}
+.crow .go{font-weight:800;color:var(--violet);white-space:nowrap}
+.mistake{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid #d8a7ad;border-radius:20px;padding:22px;color:var(--grey);line-height:1.65}
+.mistake b{color:var(--ink)}
+.guide-cta{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--grey);line-height:1.6;margin-top:16px}
+.guide-cta strong{display:block;font-family:var(--font-display);font-size:23px;color:var(--ink)}
+.guide-cta span{font-weight:800;color:var(--violet)}
+@media(max-width:850px){.crow{grid-template-columns:110px 1fr}.crow video{width:110px;height:110px}.crow .go{grid-column:2}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
@@ -264,13 +283,20 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
 <main id="main">
 <section>
  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="index.html">Collections</a> › Beautiful but Unproven</nav>
- <div class="kicker" style="margin-top:26px">COLLECTION 04</div>
- <h2>Beautiful but Unproven, compared</h2>
- <p class="sub">Beloved claims that tradition repeats and science has not confirmed yet. We say so, kindly and clearly.</p>
- <div class="compare">
-  <article class="crow"><img src="../assets/chamomile.webp" alt="Chamomile flower"><div><h3><a href="../flowers/chamomile.html">Chamomile</a></h3><div class="meta">Flower heads · Tea / extract</div><p><i>Does chamomile tea really help you sleep?</i> A lovely bedtime ritual. A proven sleep effect? Not yet.</p></div><span class="badge not">Not proven yet</span></article>
-  <article class="crow"><img src="../assets/butterfly-pea.webp" alt="Butterfly Pea flower"><div><h3><a href="../flowers/butterfly-pea.html">Butterfly Pea</a></h3><div class="meta">Petals · Tea / food colour</div><p><i>Is blue butterfly pea tea a health miracle?</i> The colour change is real chemistry. The health miracle is not proven.</p></div><span class="badge not">Not proven yet</span></article>
+ <div class="kicker" style="margin-top:26px">COLLECTION GUIDE</div>
+ <h2>Beautiful but Unproven</h2>
+ <p class="guide-q">What can you enjoy honestly, without buying a promise?</p>
+ <p class="sub">This guide exists to help you choose between these flowers. Each flower's full story, safety and source live in its own article — tap any card or row to open it.</p>
+ <div class="choices">
+  <a class="choice" href="../flowers/chamomile.html"><b>If you want</b><strong>A sleep ritual</strong>Keep the warm cup and the pause before bed. Just do not count it as proven sleep medicine.<span>Read the Chamomile article →</span></a>
+  <a class="choice" href="../flowers/butterfly-pea.html"><b>If you want</b><strong>A colour-changing drink</strong>Keep the blue-to-pink magic for guests and photos. The health claims have not caught up.<span>Read the Butterfly Pea article →</span></a>
  </div>
+ <h2 style="margin-top:44px">Side by side</h2>
+ <div class="compare">
+  <a class="crow" href="../flowers/chamomile.html"><video src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly"></video><div><h3>Chamomile</h3><div class="meta">Flower heads · Tea / extract</div><p><i>Does chamomile tea really help you sleep?</i> A lovely bedtime ritual. A proven sleep effect? Not yet.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/butterfly-pea.html"><video src="../assets/butterfly-pea-turn-hd.mp4" poster="../assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly"></video><div><h3>Butterfly Pea</h3><div class="meta">Petals · Tea / food colour</div><p><i>Is blue butterfly pea tea a health miracle?</i> The colour change is real chemistry. The health miracle is not proven.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
+ </div>
+ <div class="mistake"><b>Watch out.</b> The common mistake: reading “not proven yet” as “worthless” — or the opposite, reading tradition as proof. Both miss the point.</div>
  <div class="takeaway"><b>Reader's takeaway:</b> Unproven does not mean worthless — it means enjoy the ritual or the colour without buying a medical promise.</div>
 </section>
 </main>

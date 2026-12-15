@@ -250,6 +250,25 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
  header nav{grid-column:1/-1;order:3;justify-content:space-between;gap:12px;padding:8px 2px 2px;border-top:1px solid var(--line)}
  header nav a{font-size:15px}
 }
+
+.card{position:relative;cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.guide-q{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,3.6vw,34px);line-height:1.3;color:var(--violet);max-width:24em;margin:14px 0 4px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.choice{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:var(--grey);line-height:1.6;font-size:15.5px}
+.choice b{display:block;font-family:var(--font-text);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.choice strong{display:block;font-family:var(--font-display);font-size:24px;color:var(--ink);margin-bottom:6px}
+.choice span{display:block;margin-top:10px;font-weight:800;color:var(--violet)}
+a.crow{text-decoration:none;color:var(--ink)}
+.crow video{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--goldsoft);background:#150826}
+.crow{grid-template-columns:150px 1fr auto}
+.crow .go{font-weight:800;color:var(--violet);white-space:nowrap}
+.mistake{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid #d8a7ad;border-radius:20px;padding:22px;color:var(--grey);line-height:1.65}
+.mistake b{color:var(--ink)}
+.guide-cta{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--grey);line-height:1.6;margin-top:16px}
+.guide-cta strong{display:block;font-family:var(--font-display);font-size:23px;color:var(--ink)}
+.guide-cta span{font-weight:800;color:var(--violet)}
+@media(max-width:850px){.crow{grid-template-columns:110px 1fr}.crow video{width:110px;height:110px}.crow .go{grid-column:2}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
@@ -265,9 +284,9 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
 <section>
  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Collections</nav>
  <div class="kicker" style="margin-top:26px">START WITH A QUESTION</div>
- <h2>Four ways into the garden</h2>
- <p class="sub">Collections follow the reader, not our filing cabinet. The same flower can appear wherever it honestly belongs.</p>
- <div class="catgrid"><a class="catcard" href="../collections/calm.html"><h3>Calm & Sleep</h3><p>For anxious minds and bedtime rituals — and an honest look at which forms were actually studied.</p><span class="count">3 flowers →</span></a><a class="catcard" href="../collections/teas.html"><h3>Teas & Beautiful Drinks</h3><p>Colour, flavour and ritual in a cup, checked with the same honesty as every health claim.</p><span class="count">5 flowers →</span></a><a class="catcard" href="../collections/body.html"><h3>Mood, Heart & Body</h3><p>Flowers studied for mood, blood pressure, joints and seasonal illness — with the limits shown.</p><span class="count">4 flowers →</span></a><a class="catcard" href="../collections/unproven.html"><h3>Beautiful but Unproven</h3><p>Beloved claims that tradition repeats and science has not confirmed yet. We say so, kindly and clearly.</p><span class="count">2 flowers →</span></a></div>
+ <h2>Guides to help you choose</h2>
+ <p class="sub">A collection is not a drawer and not a repeat of the articles. Each guide compares its flowers side by side, says which one fits which goal, and names the common mistake. The full story of each flower lives in its article.</p>
+ <div class="catgrid"><a class="catcard" href="../collections/calm.html"><h3>Calm & Sleep</h3><p>For anxious minds and bedtime rituals — and an honest look at which forms were actually studied.</p><span class="count">Open the guide · 3 flowers compared →</span></a><a class="catcard" href="../collections/teas.html"><h3>Teas & Beautiful Drinks</h3><p>Colour, flavour and ritual in a cup, checked with the same honesty as every health claim.</p><span class="count">Open the guide · 5 flowers compared →</span></a><a class="catcard" href="../collections/body.html"><h3>Mood, Heart & Body</h3><p>Flowers studied for mood, blood pressure, joints and seasonal illness — with the limits shown.</p><span class="count">Open the guide · 4 flowers compared →</span></a><a class="catcard" href="../collections/unproven.html"><h3>Beautiful but Unproven</h3><p>Beloved claims that tradition repeats and science has not confirmed yet. We say so, kindly and clearly.</p><span class="count">Open the guide · 2 flowers compared →</span></a></div>
 </section>
 </main>
 

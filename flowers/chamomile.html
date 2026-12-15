@@ -250,6 +250,25 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
  header nav{grid-column:1/-1;order:3;justify-content:space-between;gap:12px;padding:8px 2px 2px;border-top:1px solid var(--line)}
  header nav a{font-size:15px}
 }
+
+.card{position:relative;cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.guide-q{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,3.6vw,34px);line-height:1.3;color:var(--violet);max-width:24em;margin:14px 0 4px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.choice{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:var(--grey);line-height:1.6;font-size:15.5px}
+.choice b{display:block;font-family:var(--font-text);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.choice strong{display:block;font-family:var(--font-display);font-size:24px;color:var(--ink);margin-bottom:6px}
+.choice span{display:block;margin-top:10px;font-weight:800;color:var(--violet)}
+a.crow{text-decoration:none;color:var(--ink)}
+.crow video{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--goldsoft);background:#150826}
+.crow{grid-template-columns:150px 1fr auto}
+.crow .go{font-weight:800;color:var(--violet);white-space:nowrap}
+.mistake{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid #d8a7ad;border-radius:20px;padding:22px;color:var(--grey);line-height:1.65}
+.mistake b{color:var(--ink)}
+.guide-cta{display:block;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--grey);line-height:1.6;margin-top:16px}
+.guide-cta strong{display:block;font-family:var(--font-display);font-size:23px;color:var(--ink)}
+.guide-cta span{font-weight:800;color:var(--violet)}
+@media(max-width:850px){.crow{grid-template-columns:110px 1fr}.crow video{width:110px;height:110px}.crow .go{grid-column:2}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
@@ -289,12 +308,8 @@ footer #pause{align-self:flex-start;background:transparent;border-color:#ffffff4
   <a href="https://wa.me/?text=Chamomile%20—%20Violet%20Bloom%20Lab" target="_blank" rel="noopener">Share on WhatsApp</a>
   <a href="../collections/calm.html">More in Calm & Sleep →</a>
  </div>
- <h2>Keep exploring the same question</h2>
- <div class="moreflowers">
-   <a href="lavender.html">Lavender<span>Calm & Sleep · Promising, but early</span></a>
-   <a href="hibiscus.html">Hibiscus<span>Teas & Beautiful Drinks · Mood, Heart & Body · Stronger evidence</span></a>
-   <a href="passionflower.html">Passionflower<span>Calm & Sleep · Teas & Beautiful Drinks · Promising, but early</span></a>
- </div>
+ <h2>Compare before you choose</h2>
+ <a class="guide-cta" href="../collections/calm.html"><strong>Calm & Sleep — the guide</strong>See how Chamomile compares with the other flowers for the same goal, which one fits you, and the common mistake to avoid. <span>Open the guide →</span></a>
 </main>
 
 
