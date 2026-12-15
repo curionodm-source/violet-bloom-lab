@@ -476,9 +476,11 @@ html:not([data-theme="dark"]) #finder .ff-panel{background:linear-gradient(180de
 .ff-goal{font-family:var(--font-text);text-align:left;background:var(--cream);color:var(--ink);
   border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
 .ff-goal:hover{transform:translateY(-2px)}
-.ff-goal .ic{font-size:22px;display:block;margin-bottom:5px}
+.ff-goal .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--violet);margin-bottom:7px}
+.ff-goal .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ff-goal .tx{display:block}
 .ff-goal b{display:block;font-size:15px;line-height:1.25}
-.ff-goal span{font-size:12.5px;color:var(--grey);line-height:1.35;display:block;margin-top:2px}
+.ff-goal .hint{font-size:12.5px;color:var(--grey);line-height:1.35;display:block;margin-top:2px}
 .ff-goal.active{border-color:var(--lilac);background:var(--mist);box-shadow:0 10px 26px #7e1fa226}
 .ff-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}
 .ff-mode{font-family:var(--font-text);background:var(--cream);color:var(--ink);border:2px solid var(--line);
@@ -509,14 +511,40 @@ html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7
 .ff-go{font-family:var(--font-text);font-weight:800;font-size:13.5px;color:var(--violet);margin-top:11px;display:block}
 @media (max-width:900px){.ff-goals{grid-template-columns:repeat(3,1fr)}.ff-cards{grid-template-columns:1fr}}
 @media (max-width:560px){
-  .ff-goals{grid-template-columns:1fr 1fr}
-  .ff-goal.wide{grid-column:1/-1}
-  .ff-card{display:flex;gap:14px;padding:16px}
-  .ff-medal{flex:0 0 92px;width:92px;height:92px;margin:0}
+  /* Compact mobile Finder (Diuli, 2026-12-15): smaller title/text,
+     low goal cards, result rows — goals + Evidence/Ritual fit one screen. */
+  #finder{padding:18px 12px 36px}
+  #finder .ff-panel{padding:20px 16px 16px;border-radius:20px}
+  #finder .kicker{font-size:10.5px;letter-spacing:.28em}
+  #finder h2{font-size:27px;line-height:1.15;margin:8px 0 6px}
+  #finder .ff-sub{font-size:13.5px;line-height:1.45;max-width:320px;margin:0 auto}
+  .ff-step{font-size:10.5px;letter-spacing:.18em;margin:18px 0 8px}
+  .ff-goals{grid-template-columns:1fr 1fr;gap:8px}
+  .ff-goal{padding:11px 12px;border-radius:14px;min-height:76px}
+  .ff-goal .ic{width:26px;height:26px;margin-bottom:4px}
+  .ff-goal .ic svg{width:15px;height:15px}
+  .ff-goal b{font-size:14.5px;line-height:1.2}
+  .ff-goal .hint{font-size:11.5px;line-height:1.3}
+  .ff-goal.wide{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:54px}
+  .ff-goal.wide .ic{margin:0;flex:none}
+  .ff-goal.wide .tx{display:flex;flex-direction:column}
+  .ff-modes{gap:8px}
+  .ff-mode{padding:9px 10px;border-radius:12px;font-size:13.5px;text-align:left}
+  .ff-mode small{font-size:11px}
+  .ff-verdict{font-size:13px;line-height:1.45;text-align:left;margin:14px 2px 10px}
+  .ff-cards{gap:8px}
+  .ff-card{display:flex;gap:12px;padding:12px;border-radius:16px}
+  .ff-card .fav-heart{width:36px;height:36px;top:10px;right:10px;font-size:17px}
+  .ff-medal{flex:0 0 64px;width:64px;height:64px;margin:0}
   .ff-rank,.ff-card h3,.ff-latin,.ff-badgewrap{text-align:left}
-  .ff-card h3{font-size:20px}
-  .ff-why{font-size:14.5px}
-  .ff-body{min-width:0;padding-right:40px}
+  .ff-rank{font-size:9.5px;letter-spacing:.16em;padding-right:40px}
+  .ff-card h3{font-size:18px;padding-right:40px}
+  .ff-latin{font-size:12px}
+  .ff-badgewrap{margin:6px 0 2px}
+  .ff-why{font-size:12.5px;line-height:1.45;margin-top:4px}
+  .ff-safety{font-size:11.5px;line-height:1.4;margin-top:5px}
+  .ff-go{font-size:12px;margin-top:7px}
+  .ff-body{min-width:0}
 }
 </style></head><body>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
@@ -669,40 +697,47 @@ const F = {
     why:"The blue flower of the grain fields: sow in poor soil and it paints the summer blue.",
     safety:"Lean soil, full sun — rich soil makes it flop."}
 };
+const ICONS = {
+  sleep:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>',
+  tea:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c0 1.2-1 1.6-1 2.8M12.5 3.5c0 1.2-1 1.6-1 2.8"/></svg>',
+  body:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9-9a5 5 0 0 1 9-3.2A5 5 0 0 1 21 11c-2 4.4-9 9-9 9z"/></svg>',
+  skin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-1.8-2-1.8-4.8 0-6.3 1.8 1.5 1.8 4.3 0 6.3zM14.2 12c2-1.8 4.8-1.8 6.3 0-1.5 1.8-4.3 1.8-6.3 0zM12 14.2c1.8 2 1.8 4.8 0 6.3-1.8-1.5-1.8-4.3 0-6.3zM9.8 12c-2 1.8-4.8 1.8-6.3 0 1.5-1.8 4.3-1.8 6.3 0z"/></svg>',
+  grow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-6.5-5.5 0 4 2 6.5 6.5 5.5z"/><path d="M12 10c0-3.5 2.5-5.5 6.5-5.5 0 4-2 6.5-6.5 5.5z"/></svg>'
+};
 const GOALS = [
-  {id:"sleep",icon:"🌙",label:"Sleep & calm",hint:"Anxious mind, bedtime",wide:false,
+  {id:"sleep",label:"Sleep & calm",hint:"Anxious mind, bedtime",wide:false,
    verdictE:"For <b>sleep & calm</b>, evidence first — the capsule claim leads, honestly labelled.",
    verdictR:"For <b>sleep & calm</b>, ritual first — gentle pleasures, honestly labelled.",
    evidence:["lavender","lemonbalm","passionflower"],
    ritual:["chamomile","violet","damaskrose"]},
-  {id:"tea",icon:"🫖",label:"A beautiful tea",hint:"Colour, flavour, ritual",wide:false,
+  {id:"tea",label:"A beautiful tea",hint:"Colour, flavour, ritual",wide:false,
    verdictE:"For <b>a beautiful tea</b>, evidence first — only one cup here has stronger proof.",
    verdictR:"For <b>a beautiful tea</b>, beauty first — colour and ritual, without medical promises.",
    evidence:["hibiscus","elderflower","butterflypea"],
    ritual:["butterflypea","chamomile","cornflower"]},
-  {id:"body",icon:"💜",label:"Mood, heart & body",hint:"Studied for real goals",wide:false,
+  {id:"body",label:"Mood, heart & body",hint:"Studied for real goals",wide:false,
    verdictE:"For <b>mood, heart & body</b>, evidence first — with the strongest warnings up front.",
    verdictR:"For <b>mood, heart & body</b>, gentler picks first — food and tradition, honestly labelled.",
    evidence:["hibiscus","stjohnswort","saffron"],
    ritual:["sunflower","rosehip","echinacea"]},
-  {id:"skin",icon:"🌸",label:"Skin & soothing",hint:"Wounds, throat, comfort",wide:false,
+  {id:"skin",label:"Skin & soothing",hint:"Wounds, throat, comfort",wide:false,
    verdictE:"For <b>skin & soothing</b>, honesty first — only one flower here is even promising.",
    verdictR:"For <b>skin & soothing</b>, comfort first — soothing rituals, honestly labelled.",
    evidence:["calendula","mallow","cornflower"],
    ritual:["mallow","calendula","damaskrose"]},
-  {id:"grow",icon:"🌱",label:"Grow at home",hint:"Easy flowers for your garden or balcony",wide:true,
+  {id:"grow",label:"Grow at home",hint:"Easy flowers for your garden or balcony",wide:true,
    verdictE:"To <b>grow at home</b>, easiest first — generous flowers that forgive beginners.",
    verdictR:"To <b>grow at home</b>, prettiest first — colour and scent for garden or balcony.",
    evidence:["calendulaGrow","nasturtium","chamomileGrow"],
    ritual:["sunflowerGrow","lavenderGrow","cornflowerGrow"]}
 ];
-const RANKS = ["★ Best match","Also lovely","Honest third pick"];
+const RANKS = ["Best match","Also lovely","Honest third pick"];
 let goal = GOALS[0], mode = "evidence";
 const goalsEl = document.getElementById("ff-goals");
 GOALS.forEach(function(g){
   const b=document.createElement("button");
   b.type="button"; b.className="ff-goal"+(g.wide?" wide":"")+(g===goal?" active":"");
-  b.innerHTML='<span class="ic">'+g.icon+'</span><b>'+g.label+'</b><span>'+g.hint+'</span>';
+  b.innerHTML='<span class="ic">'+ICONS[g.id]+'</span><span class="tx"><b>'+g.label+'</b><span class="hint">'+g.hint+'</span></span>';
   b.onclick=function(){goal=g;goalsEl.querySelectorAll(".ff-goal").forEach(function(x){x.classList.remove("active");});b.classList.add("active");render();};
   goalsEl.appendChild(b);
 });
