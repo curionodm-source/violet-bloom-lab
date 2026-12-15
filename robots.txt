@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://curionodm-source.github.io/violet-bloom-lab/sitemap.xml
