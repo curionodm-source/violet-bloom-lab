@@ -17,9 +17,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Violet Bloom Lab", "url": "https://curionodm-source.github.io/violet-bloom-lab/", "description": "Beautiful flowers, honest science. Every flower. Every claim. Checked."}</script>
 <script>(function(){try{var t=localStorage.getItem('vbl-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
+@font-face{font-family:'Fraunces';src:url('../assets/fonts/fraunces-latin.woff2') format('woff2');font-weight:500 900;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('../assets/fonts/fraunces-latin-ext.woff2') format('woff2');font-weight:500 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('../assets/fonts/inter-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/inter-latin-ext.woff2') format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{--ink:#24103f;--violet:#6d28d9;--lilac:#7c5cbf;--mist:#f1eaff;--cream:#fdfbff;--card:#ffffff;--line:#e0d2fa;--gold:#8a6d08;--goldsoft:#e8c33c;--grey:#3f3854;--header:#fdfbfff2;--band:#f1eaff}
 html[data-theme="dark"]{--ink:#f5f0ff;--violet:#c4b5fd;--lilac:#c4b5fd;--mist:#2e1458;--cream:#170830;--card:#24104a;--line:#4c2a85;--gold:#f5d76e;--goldsoft:#f5d76e;--grey:#e6defa;--header:#170830f2;--band:#1f0b42}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17.5px;line-height:1.65;background:var(--cream);color:var(--ink);transition:background .3s,color .3s}h1,h2,h3,.logo{font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17.5px;line-height:1.65;background:var(--cream);color:var(--ink);transition:background .3s,color .3s}h1,h2,h3,.logo{font-family:'Fraunces',Georgia,'Times New Roman',serif}
 a{color:var(--violet)}
 header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,5vw,56px);position:sticky;top:0;background:var(--header);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:clamp(19px,3vw,25px);color:var(--ink);text-decoration:none}
@@ -91,7 +96,7 @@ footer{background:#170830;color:#e9e2fb;padding:44px clamp(18px,5vw,56px) 40px}
 .back{font-family:Arial,sans-serif;font-weight:700;text-decoration:none}
 .sourcebox{background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:36px;font-size:16.5px;line-height:1.65;color:var(--grey)}
 .moreflowers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.moreflowers a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:20px;font-weight:700}
+.moreflowers a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700}
 .moreflowers a span{display:block;font-family:Arial,sans-serif;font-size:13px;font-weight:600;color:var(--violet);margin-top:4px}
 .skip{position:absolute;left:-999px;top:0;background:var(--violet);color:#fff;padding:10px 16px;z-index:20;border-radius:0 0 12px 0}
 .skip:focus{left:0}
@@ -99,7 +104,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);box-shadow:0 28px 56px #6d28d922}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
-.stats b{display:block;font-family:Georgia,serif;font-size:38px;color:var(--violet)}
+.stats b{display:block;font-family:'Fraunces',Georgia,serif;font-size:38px;color:var(--violet)}
 .stats span{color:var(--grey);font-size:15px}
 .search{width:100%;max-width:520px;padding:14px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:16.5px;margin-top:22px}
 .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
@@ -120,9 +125,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .footcols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;max-width:1240px;margin:auto}
 .footcols h4{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cbbcf5;margin:0 0 14px}
 .footcols nav{flex-direction:column;gap:9px}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 85% -5%,#e8c33c26,transparent 60%),radial-gradient(1000px 600px at -10% 10%,#a78bfa2e,transparent 60%),var(--cream)}
+html[data-theme="dark"] body{background:radial-gradient(900px 520px at 85% -5%,#e8c33c14,transparent 60%),radial-gradient(1000px 600px at -10% 10%,#7c3aed33,transparent 60%),var(--cream)}
+h1{letter-spacing:-.015em}
+.ornament{display:flex;align-items:center;gap:16px;max-width:1240px;margin:6px auto;padding:0 clamp(18px,5vw,56px);color:var(--gold);font-size:20px}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--goldsoft),transparent)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.meter{display:inline-flex;gap:4px;vertical-align:middle}
+.meter i{width:26px;height:8px;border-radius:99px;background:var(--line);display:block}
+.meter i.on{background:linear-gradient(90deg,var(--violet),var(--goldsoft))}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--violet),var(--goldsoft));z-index:30}
+#totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
+#totop.show{opacity:1;pointer-events:auto}
+.article h2+p::first-letter{font-family:'Fraunces',Georgia,serif;font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
 @media(max-width:850px){.stats,.catgrid,.footcols{grid-template-columns:1fr 1fr}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.grid,.legend,.legal,.moreflowers{grid-template-columns:1fr}header nav{display:none}}
 </style></head><body>
+<div id="progress" aria-hidden="true"></div>
+<button id="totop" type="button" aria-label="Back to top">↑</button>
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <a class="logo" href="../index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="#a78bfa"><ellipse cx="50" cy="24" rx="13" ry="22"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#f5d76e"/></svg><span>Violet <em>Bloom</em> Lab</span></a>
@@ -136,7 +159,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  <h1>Chamomile</h1>
  <div class="latin">Matricaria chamomilla</div>
  <div class="medallion"><video class="flower-video hero-video" src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="auto" autoplay muted loop playsinline aria-label="A giant chamomile flower turning slowly in 3D, showing its front, sides and back"></video></div>
- <div class="metarow"><span class="badge early">Not proven yet</span><span class="cat">Teas & Rituals</span></div>
+ <div class="metarow"><span class="badge early">Not proven yet</span><span class="meter" role="img" aria-label="Evidence strength: Not proven yet"><i class="on"></i><i></i><i></i></span><span class="cat">Teas & Rituals</span></div>
  <h2>The flower</h2>
  <p>Chamomile is the small white-and-gold daisy behind one of the world's most loved bedtime teas. The ritual is real and pleasant — the question is whether the flower itself does what the box promises.</p>
  <h2>The claim, checked</h2>
@@ -193,11 +216,25 @@ document.querySelectorAll('video[data-lazy]').forEach(v=>io.observe(v));
 const pb=document.getElementById('pause');
 if(pb){pb.addEventListener('click',()=>{const p=document.body.classList.toggle('paused');document.querySelectorAll('video').forEach(v=>{if(p)v.pause();else if(v.getBoundingClientRect().bottom>0&&v.getBoundingClientRect().top<innerHeight)v.play().catch(()=>{});});pb.textContent=p?'▶ Play motion':'⏸ Pause motion';});}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('paused');document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();});}
+const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.card,.catcard,.spotlight,.stats div,.legend div').forEach(el=>{el.classList.add('reveal');rio.observe(el);});
+const prog=document.getElementById('progress'),totop=document.getElementById('totop');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+ prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+ totop.classList.toggle('show',h.scrollTop>700);},{passive:true});
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const search=document.getElementById('search');
 if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();
  document.querySelectorAll('.card').forEach(c=>{c.style.display=(!q||c.dataset.search.includes(q))?'':'none';});});}
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
- const search=document.getElementById('search');
+ const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.card,.catcard,.spotlight,.stats div,.legend div').forEach(el=>{el.classList.add('reveal');rio.observe(el);});
+const prog=document.getElementById('progress'),totop=document.getElementById('totop');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+ prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+ totop.classList.toggle('show',h.scrollTop>700);},{passive:true});
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const search=document.getElementById('search');
 if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();
  document.querySelectorAll('.card').forEach(c=>{c.style.display=(!q||c.dataset.search.includes(q))?'':'none';});});}
 document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
