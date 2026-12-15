@@ -346,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"→";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -429,6 +429,63 @@ html:not([data-theme="dark"]) .hfg-fact::before{color:#9a6206}
 .hfg-hint{text-align:center;color:#c4aede;font-size:.9rem;margin-top:20px}
 html:not([data-theme="dark"]) .hfg-hint{color:#5d4a73}
 @media (prefers-reduced-motion:reduce){.hfg-info-inner,.hfg-dot span,.hfg-drag-hint{transition:none}}
+
+/* Flower Finder (approved by Diuli 2026-12-15) — homepage section
+   between How Flowers Grow and the Flower Library. */
+#finder .ff-panel{background:var(--card);border:1.5px solid var(--line);border-radius:28px;
+  padding:clamp(22px,4vw,40px);box-shadow:0 24px 60px #7e1fa21f}
+html:not([data-theme="dark"]) #finder .ff-panel{background:linear-gradient(180deg,#fffdf7,#fff6ff)}
+#finder .kicker{text-align:center}
+#finder h2{text-align:center}
+#finder h2 em{color:var(--violet);font-style:italic}
+#finder .ff-sub{text-align:center;color:var(--grey);font-size:17px;line-height:1.6;max-width:42em;margin:10px auto 6px}
+.ff-step{font-family:var(--font-text);font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--grey);margin:24px 0 10px}
+.ff-goals{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ff-goal{font-family:var(--font-text);text-align:left;background:var(--cream);color:var(--ink);
+  border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
+.ff-goal:hover{transform:translateY(-2px)}
+.ff-goal .ic{font-size:22px;display:block;margin-bottom:5px}
+.ff-goal b{display:block;font-size:15px;line-height:1.25}
+.ff-goal span{font-size:12.5px;color:var(--grey);line-height:1.35;display:block;margin-top:2px}
+.ff-goal.active{border-color:var(--lilac);background:var(--mist);box-shadow:0 10px 26px #7e1fa226}
+.ff-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}
+.ff-mode{font-family:var(--font-text);background:var(--cream);color:var(--ink);border:2px solid var(--line);
+  border-radius:999px;padding:11px 14px;cursor:pointer;font-weight:700;font-size:14.5px}
+.ff-mode small{display:block;font-weight:400;color:var(--grey);font-size:12px;margin-top:2px}
+.ff-mode.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.ff-mode.active small{color:#f3e8ff}
+html[data-theme="dark"] .ff-mode.active{background:var(--lilac);border-color:var(--lilac);color:#170830}
+html[data-theme="dark"] .ff-mode.active small{color:#2e1458}
+.ff-verdict{margin:26px 0 16px;text-align:center;font-size:19px;line-height:1.45}
+.ff-verdict b{color:var(--violet)}
+.ff-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ff-card{display:block;background:var(--cream);border:1.5px solid var(--line);border-radius:22px;
+  padding:20px 18px;text-decoration:none;color:var(--ink);transition:.15s}
+html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7,#fff6ff)}
+.ff-card:hover{transform:translateY(-3px);box-shadow:0 20px 44px #7e1fa22b;border-color:var(--lilac)}
+.ff-medal{width:150px;height:150px;margin:0 auto 12px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--goldsoft);background:radial-gradient(circle at 50% 40%,#4c1d95,#2a0a52);
+  box-shadow:0 16px 36px #7e1fa233}
+.ff-medal video{width:100%;height:100%;object-fit:cover;display:block}
+.ff-rank{font-family:var(--font-text);font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;text-align:center}
+.ff-card h3{font-size:24px;line-height:1.15;margin:3px 0 1px;text-align:center}
+.ff-latin{font-style:italic;color:var(--grey);font-size:13.5px;text-align:center}
+.ff-badgewrap{text-align:center;margin:9px 0 4px}
+.ff-why{font-size:15.5px;line-height:1.55;margin-top:8px}
+.ff-safety{font-family:var(--font-text);font-size:12.5px;line-height:1.5;color:var(--grey);margin-top:9px}
+.ff-safety b{color:var(--gold)}
+.ff-go{font-family:var(--font-text);font-weight:800;font-size:13.5px;color:var(--violet);margin-top:11px;display:block}
+@media (max-width:900px){.ff-goals{grid-template-columns:repeat(3,1fr)}.ff-cards{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .ff-goals{grid-template-columns:1fr 1fr}
+  .ff-goal.wide{grid-column:1/-1}
+  .ff-card{display:flex;gap:14px;padding:16px}
+  .ff-medal{flex:0 0 92px;width:92px;height:92px;margin:0}
+  .ff-rank,.ff-card h3,.ff-latin,.ff-badgewrap{text-align:left}
+  .ff-card h3{font-size:20px}
+  .ff-why{font-size:14.5px}
+  .ff-body{min-width:0}
+}
 </style></head><body>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
 <a class="skip" href="#main">Skip to content</a>
@@ -489,6 +546,166 @@ html:not([data-theme="dark"]) .hfg-hint{color:#5d4a73}
 </div></section>
 <p class="hfg-hint">Drag on the picture, or slide the growth meter — about ten weeks of real life, under your finger.</p>
 </section>
+<section id="finder">
+ <div class="ff-panel">
+  <div class="kicker">✦ FLOWER FINDER ✦</div>
+  <h2>What do you need a <em>flower</em> for?</h2>
+  <p class="ff-sub">Tell us your goal. We match you with three flowers from our library — with the honest evidence, and the safety note, up front.</p>
+  <p class="ff-step">1 · YOUR GOAL</p>
+  <div class="ff-goals" id="ff-goals"></div>
+  <p class="ff-step">2 · WHAT MATTERS MOST?</p>
+  <div class="ff-modes" id="ff-modes">
+    <button type="button" class="ff-mode active" data-mode="evidence">Evidence first<small>Strongest proof at the top</small></button>
+    <button type="button" class="ff-mode" data-mode="ritual">Ritual &amp; beauty<small>Gentle pleasures count too</small></button>
+  </div>
+  <p class="ff-verdict" id="ff-verdict"></p>
+  <div class="ff-cards" id="ff-cards"></div>
+ </div>
+</section>
+<script>
+(function(){
+const F = {
+  lavender:{name:"Lavender",latin:"Lavandula angustifolia",img:"lavender-v2.webp",video:"lavender-turn-hd-v2.mp4",badge:"Stronger evidence",level:"strong",
+    why:"The strongest calm claim in our library: a standardised oil capsule beat placebo in five trials with 1,213 people.",
+    safety:"That proof belongs to the capsule — tea and scent are rituals. Oral products can interact with sedative medicines."},
+  lemonbalm:{slug:"lemon-balm",name:"Lemon Balm",latin:"Melissa officinalis",img:"lemon-balm.webp",video:"lemon-balm-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"A meta-analysis found less anxiety than placebo — with small, varied trials behind it.",
+    safety:"A lemon-scented cup of calm is a reasonable ritual; a proven treatment it is not yet."},
+  passionflower:{name:"Passionflower",latin:"Passiflora incarnata",img:"passionflower.webp",video:"passionflower-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"Early studies suggest it might calm anxiety. The proof is still thin.",
+    safety:"Can cause drowsiness and interact with sedatives. Not during pregnancy."},
+  chamomile:{name:"Chamomile",latin:"Matricaria chamomilla",img:"chamomile.webp",video:"chamomile-turn-hd.mp4",badge:"Not proven yet",level:"not",
+    why:"The beloved bedtime cup: apple-scented, caffeine-free, made for slow evenings.",
+    safety:"Honest label: the one insomnia trial found no benefit. Enjoy the ritual, not a promise."},
+  violet:{name:"Sweet Violet",latin:"Viola odorata",img:"violet.webp",video:"violet-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"Our brand flower. Small trials improved sleep scores — people did not clearly fall asleep faster.",
+    safety:"Candied petals and syrup are a traditional treat; medicinal doses are less studied."},
+  damaskrose:{slug:"damask-rose",name:"Damask Rose",latin:"Rosa × damascena",img:"damask-rose.webp",video:"damask-rose-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"Inhaled rose oil eased momentary anxiety in trials. A scent ritual with early science.",
+    safety:"Rose tea was not what was tested — the studies used the scent of the oil."},
+  hibiscus:{name:"Hibiscus",latin:"Sabdariffa gossypiifolia",img:"hibiscus.webp",video:"hibiscus-turn-hd.mp4",badge:"Stronger evidence",level:"strong",
+    why:"The strongest evidence in a cup: about 7 points of systolic pressure across 17 trials.",
+    safety:"Care alongside blood-pressure medicine. Not a replacement for it."},
+  butterflypea:{slug:"butterfly-pea",name:"Butterfly Pea",latin:"Clitoria ternatea",img:"butterfly-pea.webp",video:"butterfly-pea-turn-hd.mp4",badge:"Not proven yet",level:"not",
+    why:"Blue tea that turns violet, then pink, with lemon. The colour chemistry is real.",
+    safety:"The health miracle is not proven. Concentrated extracts are poorly studied."},
+  elderflower:{name:"Elderflower",latin:"Sambucus nigra",img:"elderflower.webp",video:"elderflower-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"A lovely spring cordial flower — frothy, fragrant, made for beautiful drinks.",
+    safety:"Careful: the cold-and-flu studies are mostly elderberry, not the flower. Never raw berries."},
+  cornflower:{name:"Cornflower",latin:"Centaurea cyanus",img:"cornflower.webp",video:"cornflower-turn-hd-v2.mp4",badge:"Not proven yet",level:"not",
+    why:"Intense blue petals that make any tea blend or salad look like a summer field.",
+    safety:"Prized for colour, not flavour or proof. Never put a homemade infusion in the eye."},
+  stjohnswort:{slug:"st-johns-wort",name:"St John's Wort",latin:"Hypericum perforatum",img:"st-johns-wort.webp",video:"st-johns-wort-turn-hd-v2.mp4",badge:"Stronger evidence",level:"strong",
+    why:"Real trial evidence for mild to moderate depression — one of the best-studied herbal medicines.",
+    safety:"Dangerous interactions with many medicines. Read the safety section first, always."},
+  saffron:{name:"Saffron",latin:"Crocus sativus",img:"saffron.webp",video:"saffron-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"Three red threads per flower; promising depression trial results, not settled science.",
+    safety:"Never a substitute for depression care. Talk to a clinician first."},
+  sunflower:{name:"Sunflower",latin:"Helianthus annuus",img:"sunflower.webp",video:"sunflower-turn-hd-v2.mp4",badge:"Stronger evidence",level:"strong",
+    why:"Proven nutrition: half a day's vitamin E in a handful of seeds.",
+    safety:"The seeds are the studied part — flower tea is tradition only."},
+  rosehip:{slug:"rose-hip",name:"Rose Hip",latin:"Rosa canina",img:"rose-hip.webp",video:"rose-hip-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"Rose hip powder improved osteoarthritis pain scores in trials.",
+    safety:"Every trial was maker-funded. Independent proof is still needed."},
+  echinacea:{name:"Echinacea",latin:"Echinacea purpurea",img:"echinacea.webp",video:"echinacea-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"May slightly lower your chance of catching a cold.",
+    safety:"Shortening a cold is unproven. Daisy-family allergy can be serious."},
+  calendula:{name:"Calendula",latin:"Calendula officinalis",img:"calendula.webp",video:"calendula-turn-hd.mp4",badge:"Promising, but early",level:"early",
+    why:"Skin preparations look promising for some wounds — the classic wound flower.",
+    safety:"Human results are mixed. Deep or infected wounds need medical care, not ointment alone."},
+  mallow:{name:"Mallow",latin:"Malva sylvestris",img:"mallow.webp",video:"mallow-turn-hd.mp4",badge:"Not proven yet",level:"not",
+    why:"Mucilage that coats the throat, accepted by tradition for dry coughs.",
+    safety:"Patient trials are lacking — a soothing warm drink, not yet proof."},
+  nasturtium:{name:"Nasturtium",latin:"Tropaeolum majus",img:"nasturtium.webp",video:"nasturtium-turn-hd-v2.mp4",badge:"Promising, but early",level:"early",
+    why:"The kindest plant in the garden: sow in poor soil and eat the flowers all summer.",
+    safety:"With horseradish it cut recurring bladder infections in a trial. Alone, untested.",
+    growWhy:"Sow it in poor soil, forget to feed it, and pick edible flowers all summer.",
+    growSafety:"Poor soil is the secret — rich soil gives leaves, not flowers."},
+  calendulaGrow:{slug:"calendula",name:"Calendula",latin:"Calendula officinalis",img:"calendula.webp",video:"calendula-turn-hd.mp4",badge:"Very easy to grow",level:"early",
+    why:"Sow it, pick it, and it flowers from early summer to the frosts — the generous orange annual.",
+    safety:"Pick often and it keeps blooming. Test skin preparations on a small area first."},
+  sunflowerGrow:{slug:"sunflower",name:"Sunflower",latin:"Helianthus annuus",img:"sunflower.webp",video:"sunflower-turn-hd-v2.mp4",badge:"Easy & joyful",level:"strong",
+    why:"One seed, one summer, one giant: sow after frost and share the seeds with the birds.",
+    safety:"Stake the tall ones — a summer storm can snap a giant stem."},
+  chamomileGrow:{slug:"chamomile",name:"Chamomile",latin:"Matricaria chamomilla",img:"chamomile.webp",video:"chamomile-turn-hd.mp4",badge:"Very easy to grow",level:"not",
+    why:"A fast, apple-scented annual that sows itself and flowers for your teapot all summer.",
+    safety:"Seed needs light: scatter, press, mist — never bury it."},
+  lavenderGrow:{slug:"lavender",name:"Lavender",latin:"Lavandula angustifolia",img:"lavender-v2.webp",video:"lavender-turn-hd-v2.mp4",badge:"Easy, if drainage is right",level:"strong",
+    why:"Sun, gritty soil and almost no fuss — the Mediterranean shrub that hates wet feet.",
+    safety:"It rarely dies of cold; it dies sitting in cold, wet soil."},
+  cornflowerGrow:{slug:"cornflower",name:"Cornflower",latin:"Centaurea cyanus",img:"cornflower.webp",video:"cornflower-turn-hd-v2.mp4",badge:"Easy to grow",level:"not",
+    why:"The blue flower of the grain fields: sow in poor soil and it paints the summer blue.",
+    safety:"Lean soil, full sun — rich soil makes it flop."}
+};
+const GOALS = [
+  {id:"sleep",icon:"🌙",label:"Sleep & calm",hint:"Anxious mind, bedtime",wide:false,
+   verdictE:"For <b>sleep & calm</b>, evidence first — the capsule claim leads, honestly labelled.",
+   verdictR:"For <b>sleep & calm</b>, ritual first — gentle pleasures, honestly labelled.",
+   evidence:["lavender","lemonbalm","passionflower"],
+   ritual:["chamomile","violet","damaskrose"]},
+  {id:"tea",icon:"🫖",label:"A beautiful tea",hint:"Colour, flavour, ritual",wide:false,
+   verdictE:"For <b>a beautiful tea</b>, evidence first — only one cup here has stronger proof.",
+   verdictR:"For <b>a beautiful tea</b>, beauty first — colour and ritual, without medical promises.",
+   evidence:["hibiscus","elderflower","butterflypea"],
+   ritual:["butterflypea","chamomile","cornflower"]},
+  {id:"body",icon:"💜",label:"Mood, heart & body",hint:"Studied for real goals",wide:false,
+   verdictE:"For <b>mood, heart & body</b>, evidence first — with the strongest warnings up front.",
+   verdictR:"For <b>mood, heart & body</b>, gentler picks first — food and tradition, honestly labelled.",
+   evidence:["hibiscus","stjohnswort","saffron"],
+   ritual:["sunflower","rosehip","echinacea"]},
+  {id:"skin",icon:"🌸",label:"Skin & soothing",hint:"Wounds, throat, comfort",wide:false,
+   verdictE:"For <b>skin & soothing</b>, honesty first — only one flower here is even promising.",
+   verdictR:"For <b>skin & soothing</b>, comfort first — soothing rituals, honestly labelled.",
+   evidence:["calendula","mallow","cornflower"],
+   ritual:["mallow","calendula","damaskrose"]},
+  {id:"grow",icon:"🌱",label:"Grow at home",hint:"Easy flowers for your garden or balcony",wide:true,
+   verdictE:"To <b>grow at home</b>, easiest first — generous flowers that forgive beginners.",
+   verdictR:"To <b>grow at home</b>, prettiest first — colour and scent for garden or balcony.",
+   evidence:["calendulaGrow","nasturtium","chamomileGrow"],
+   ritual:["sunflowerGrow","lavenderGrow","cornflowerGrow"]}
+];
+const RANKS = ["★ Best match","Also lovely","Honest third pick"];
+let goal = GOALS[0], mode = "evidence";
+const goalsEl = document.getElementById("ff-goals");
+GOALS.forEach(function(g){
+  const b=document.createElement("button");
+  b.type="button"; b.className="ff-goal"+(g.wide?" wide":"")+(g===goal?" active":"");
+  b.innerHTML='<span class="ic">'+g.icon+'</span><b>'+g.label+'</b><span>'+g.hint+'</span>';
+  b.onclick=function(){goal=g;goalsEl.querySelectorAll(".ff-goal").forEach(function(x){x.classList.remove("active");});b.classList.add("active");render();};
+  goalsEl.appendChild(b);
+});
+document.querySelectorAll("#ff-modes .ff-mode").forEach(function(b){
+  b.onclick=function(){mode=b.dataset.mode;document.querySelectorAll("#ff-modes .ff-mode").forEach(function(x){x.classList.remove("active");});b.classList.add("active");render();};
+});
+const io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){const v=e.target;
+    if(e.isIntersecting && !document.body.classList.contains("paused")){v.play().catch(function(){});}
+    else{v.pause();}});
+},{threshold:0.25}) : null;
+function render(){
+  document.getElementById("ff-verdict").innerHTML = mode==="evidence"?goal.verdictE:goal.verdictR;
+  const isGrow = goal.id==="grow";
+  document.getElementById("ff-cards").innerHTML = goal[mode].map(function(key,i){
+    const f=F[key], slug=f.slug||key;
+    const href = (isGrow?"grow/":"flowers/")+slug+".html";
+    const why = (isGrow&&f.growWhy)?f.growWhy:f.why;
+    const safety = (isGrow&&f.growSafety)?f.growSafety:f.safety;
+    const badgeCls = f.level==="strong"?"badge":(f.level==="early"?"badge early":"badge not");
+    return '<a class="ff-card" href="'+href+'">'
+      +'<div class="ff-medal"><video src="assets/'+f.video+'" poster="assets/'+f.img+'" preload="none" muted loop playsinline data-lazy aria-label="A giant '+f.name.toLowerCase()+' flower turning slowly in 3D, showing every side"></video></div>'
+      +'<div class="ff-body"><div class="ff-rank">'+RANKS[i]+'</div>'
+      +'<h3>'+f.name+'</h3><div class="ff-latin">'+f.latin+'</div>'
+      +'<div class="ff-badgewrap"><span class="'+badgeCls+'">'+f.badge+'</span></div>'
+      +'<p class="ff-why">'+why+'</p>'
+      +'<p class="ff-safety"><b>Safety:</b> '+safety+'</p>'
+      +'<span class="ff-go">'+(isGrow?"Grow it at home →":"Read the honest article →")+'</span>'
+      +'</div></a>';
+  }).join("");
+  if(io){document.querySelectorAll("#ff-cards video").forEach(function(v){io.observe(v);});}
+}
+render();
+})();
+</script>
 <section id="flowers">
  <div class="kicker">THE FLOWER LIBRARY</div>
  <h2>Every flower, one honest question</h2>
