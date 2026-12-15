@@ -155,6 +155,20 @@ h1{letter-spacing:-.015em}
 .card-foot .badge{font-size:11px;padding:5px 10px}
 .lib-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
 .lib-head .search{margin-top:0;max-width:320px}
+.card-media{aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#2a1052,#150826 80%)}
+.card-media video{object-fit:contain}
+.card-foot .badge{white-space:nowrap}
+.card h3{overflow-wrap:break-word}
+@media(max-width:850px){
+ .grid{grid-template-columns:1fr}
+ .card-media{aspect-ratio:16/10}
+ .card-body{padding:22px 22px 24px}
+ .card h3{font-size:30px}
+ header{gap:10px}
+ .logo{font-size:21px;white-space:nowrap}
+ header .actions{gap:8px}
+ header button{padding:8px 13px;font-size:14px;white-space:nowrap}
+}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style></head><body>
