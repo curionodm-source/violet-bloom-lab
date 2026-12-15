@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -369,7 +377,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
  <p class="guide-q">What can you enjoy honestly, without buying a promise?</p>
  <p class="sub">This guide exists to help you choose between these flowers. Each flower's full story, safety and source live in its own article — tap any card or row to open it.</p>
  <div class="choices">
-  <a class="choice" href="../flowers/chamomile.html"><b>If you want</b><strong>A sleep ritual</strong>Keep the warm cup and the pause before bed. Just do not count it as proven sleep medicine.<span>Read the Chamomile article →</span></a>
+  <a class="choice" href="../flowers/chamomile.html"><b>If you want</b><strong>A sleep ritual</strong>Keep the warm cup and the pause before bed. Just do not count it as proven sleep medicine — the insomnia trial found no benefit.<span>Read the Chamomile article →</span></a>
   <a class="choice" href="../flowers/butterfly-pea.html"><b>If you want</b><strong>A colour-changing drink</strong>Keep the blue-to-pink magic for guests and photos. The health claims have not caught up.<span>Read the Butterfly Pea article →</span></a>
   <a class="choice" href="../flowers/cornflower.html"><b>If you want</b><strong>A blue tea and an old eye remedy</strong>Enjoy the colour in the cup. Keep homemade infusions out of your eyes — they are not sterile.<span>Read the Cornflower article →</span></a>
   <a class="choice" href="../flowers/dandelion.html"><b>If you want</b><strong>The detox that is not proven</strong>Eat the young leaves, enjoy the bitter tea — and let your liver do its own detoxing, as it always has.<span>Read the Dandelion article →</span></a>
@@ -380,7 +388,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
  </div>
  <h2 style="margin-top:44px">Side by side</h2>
  <div class="compare">
-  <a class="crow" href="../flowers/chamomile.html"><video src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly"></video><div><h3>Chamomile</h3><div class="meta">Flower heads · Tea / extract</div><p><i>Does chamomile tea really help you sleep?</i> A lovely bedtime ritual. A proven sleep effect? Not yet.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/chamomile.html"><video src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly"></video><div><h3>Chamomile</h3><div class="meta">Flower heads · Tea; extract capsules studied for anxiety</div><p><i>Does chamomile tea really help you sleep?</i> A lovely bedtime ritual — but the one insomnia trial found no benefit. Sleep effect not proven.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/butterfly-pea.html"><video src="../assets/butterfly-pea-turn-hd.mp4" poster="../assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly"></video><div><h3>Butterfly Pea</h3><div class="meta">Petals · Tea / food colour</div><p><i>Is blue butterfly pea tea a health miracle?</i> The colour change is real chemistry. The health miracle is not proven.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/cornflower.html"><video src="../assets/cornflower-turn-hd-v2.mp4" poster="../assets/cornflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant cornflower flower turning slowly"></video><div><h3>Cornflower</h3><div class="meta">Flower heads · Tea / traditional compress</div><p><i>Can cornflower soothe tired eyes?</i> A beautiful blue tea flower. The eye remedy is tradition, not human proof.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/dandelion.html"><video src="../assets/dandelion-turn-hd.mp4" poster="../assets/dandelion.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant dandelion flower turning slowly"></video><div><h3>Dandelion</h3><div class="meta">Leaves & root (claims) · Food / tea / supplements</div><p><i>Does dandelion detox your liver?</i> A nutritious wild green, yes. A proven liver detox, no.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
@@ -450,12 +458,11 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+</script></body></html>
