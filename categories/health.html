@@ -146,6 +146,15 @@ h1{letter-spacing:-.015em}
 .card .medallion{margin-bottom:16px}
 .card h3{font-size:26px}
 @media(max-width:850px){.stats,.catgrid,.footcols{grid-template-columns:1fr 1fr}}
+.card{padding:0;overflow:hidden}
+.card-media{display:block;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3b1470,#1d0b3d 78%)}
+.card-media video{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card-body .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.card-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-foot .badge{font-size:11px;padding:5px 10px}
+.lib-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.lib-head .search{margin-top:0;max-width:320px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style></head><body>
@@ -166,36 +175,44 @@ h1{letter-spacing:-.015em}
  <p class="sub">Flowers studied in people — what the trials found, how strong the proof is, and where it runs out.</p>
  <div class="grid">
   <article class="card" data-cat="health" data-search="hibiscus hibiscus sabdariffa (roselle) health & science">
-   <div class="medallion"><video class="flower-video" src="../assets/hibiscus-turn-hd.mp4" poster="../assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Health & Science</div>
-   <h3><a href="../flowers/hibiscus.html">Hibiscus</a></h3><div class="latin">Hibiscus sabdariffa (roselle)</div>
-   <p><span class="badge">Stronger evidence</span></p>
-   <p class="cardq">Can hibiscus tea lower blood pressure?</p>
-   <a class="readmore" href="../flowers/hibiscus.html">Read the article →</a>
+   <a class="card-media" href="../flowers/hibiscus.html" aria-label="Read the Hibiscus article"><video class="flower-video" src="../assets/hibiscus-turn-hd.mp4" poster="../assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Health & Science</div>
+    <h3><a href="../flowers/hibiscus.html">Hibiscus</a></h3>
+    <div class="latin">Hibiscus sabdariffa (roselle)</div>
+    <p class="cardq">Can hibiscus tea lower blood pressure?</p>
+    <div class="card-foot"><span class="badge">Stronger evidence</span><a class="readmore" href="../flowers/hibiscus.html">Read →</a></div>
+   </div>
   </article>
   <article class="card" data-cat="health" data-search="passionflower passiflora incarnata health & science">
-   <div class="medallion"><video class="flower-video" src="../assets/passionflower-turn-hd.mp4" poster="../assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Health & Science</div>
-   <h3><a href="../flowers/passionflower.html">Passionflower</a></h3><div class="latin">Passiflora incarnata</div>
-   <p><span class="badge early">Promising, but early</span></p>
-   <p class="cardq">Can passionflower calm anxiety?</p>
-   <a class="readmore" href="../flowers/passionflower.html">Read the article →</a>
+   <a class="card-media" href="../flowers/passionflower.html" aria-label="Read the Passionflower article"><video class="flower-video" src="../assets/passionflower-turn-hd.mp4" poster="../assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Health & Science</div>
+    <h3><a href="../flowers/passionflower.html">Passionflower</a></h3>
+    <div class="latin">Passiflora incarnata</div>
+    <p class="cardq">Can passionflower calm anxiety?</p>
+    <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="../flowers/passionflower.html">Read →</a></div>
+   </div>
   </article>
   <article class="card" data-cat="health" data-search="saffron crocus sativus health & science">
-   <div class="medallion"><video class="flower-video" src="../assets/saffron-turn-hd.mp4" poster="../assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Health & Science</div>
-   <h3><a href="../flowers/saffron.html">Saffron</a></h3><div class="latin">Crocus sativus</div>
-   <p><span class="badge early">Promising, but early</span></p>
-   <p class="cardq">Can saffron lift depression?</p>
-   <a class="readmore" href="../flowers/saffron.html">Read the article →</a>
+   <a class="card-media" href="../flowers/saffron.html" aria-label="Read the Saffron article"><video class="flower-video" src="../assets/saffron-turn-hd.mp4" poster="../assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Health & Science</div>
+    <h3><a href="../flowers/saffron.html">Saffron</a></h3>
+    <div class="latin">Crocus sativus</div>
+    <p class="cardq">Can saffron lift depression?</p>
+    <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="../flowers/saffron.html">Read →</a></div>
+   </div>
   </article>
   <article class="card" data-cat="health" data-search="rose hip rosa canina health & science">
-   <div class="medallion"><video class="flower-video" src="../assets/rose-hip-turn-hd.mp4" poster="../assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Health & Science</div>
-   <h3><a href="../flowers/rose-hip.html">Rose Hip</a></h3><div class="latin">Rosa canina</div>
-   <p><span class="badge early">Promising, but early</span></p>
-   <p class="cardq">Can rose hip powder ease joint pain?</p>
-   <a class="readmore" href="../flowers/rose-hip.html">Read the article →</a>
+   <a class="card-media" href="../flowers/rose-hip.html" aria-label="Read the Rose Hip article"><video class="flower-video" src="../assets/rose-hip-turn-hd.mp4" poster="../assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Health & Science</div>
+    <h3><a href="../flowers/rose-hip.html">Rose Hip</a></h3>
+    <div class="latin">Rosa canina</div>
+    <p class="cardq">Can rose hip powder ease joint pain?</p>
+    <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="../flowers/rose-hip.html">Read →</a></div>
+   </div>
   </article>
  </div>
 </section>

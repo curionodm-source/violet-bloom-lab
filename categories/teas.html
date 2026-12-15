@@ -146,6 +146,15 @@ h1{letter-spacing:-.015em}
 .card .medallion{margin-bottom:16px}
 .card h3{font-size:26px}
 @media(max-width:850px){.stats,.catgrid,.footcols{grid-template-columns:1fr 1fr}}
+.card{padding:0;overflow:hidden}
+.card-media{display:block;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3b1470,#1d0b3d 78%)}
+.card-media video{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card-body .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.card-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-foot .badge{font-size:11px;padding:5px 10px}
+.lib-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.lib-head .search{margin-top:0;max-width:320px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style></head><body>
@@ -166,28 +175,34 @@ h1{letter-spacing:-.015em}
  <p class="sub">The flowers behind beloved teas and evening rituals, checked with the same honesty as everything else.</p>
  <div class="grid">
   <article class="card" data-cat="teas" data-search="lavender lavandula angustifolia teas & rituals">
-   <div class="medallion"><video class="flower-video" src="../assets/lavender-turn-hd.mp4" poster="../assets/lavender.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lavender flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Teas & Rituals</div>
-   <h3><a href="../flowers/lavender.html">Lavender</a></h3><div class="latin">Lavandula angustifolia</div>
-   <p><span class="badge early">Promising, but early</span></p>
-   <p class="cardq">Can lavender calm anxiety?</p>
-   <a class="readmore" href="../flowers/lavender.html">Read the article →</a>
+   <a class="card-media" href="../flowers/lavender.html" aria-label="Read the Lavender article"><video class="flower-video" src="../assets/lavender-turn-hd.mp4" poster="../assets/lavender.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lavender flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Teas & Rituals</div>
+    <h3><a href="../flowers/lavender.html">Lavender</a></h3>
+    <div class="latin">Lavandula angustifolia</div>
+    <p class="cardq">Can lavender calm anxiety?</p>
+    <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="../flowers/lavender.html">Read →</a></div>
+   </div>
   </article>
   <article class="card" data-cat="teas" data-search="chamomile matricaria chamomilla teas & rituals">
-   <div class="medallion"><video class="flower-video" src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Teas & Rituals</div>
-   <h3><a href="../flowers/chamomile.html">Chamomile</a></h3><div class="latin">Matricaria chamomilla</div>
-   <p><span class="badge early">Not proven yet</span></p>
-   <p class="cardq">Does chamomile tea really help you sleep?</p>
-   <a class="readmore" href="../flowers/chamomile.html">Read the article →</a>
+   <a class="card-media" href="../flowers/chamomile.html" aria-label="Read the Chamomile article"><video class="flower-video" src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Teas & Rituals</div>
+    <h3><a href="../flowers/chamomile.html">Chamomile</a></h3>
+    <div class="latin">Matricaria chamomilla</div>
+    <p class="cardq">Does chamomile tea really help you sleep?</p>
+    <div class="card-foot"><span class="badge early">Not proven yet</span><a class="readmore" href="../flowers/chamomile.html">Read →</a></div>
+   </div>
   </article>
   <article class="card" data-cat="teas" data-search="elderflower sambucus nigra teas & rituals">
-   <div class="medallion"><video class="flower-video" src="../assets/elderflower-turn-hd.mp4" poster="../assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Teas & Rituals</div>
-   <h3><a href="../flowers/elderflower.html">Elderflower</a></h3><div class="latin">Sambucus nigra</div>
-   <p><span class="badge early">Promising, but early</span></p>
-   <p class="cardq">Does elder help with colds and flu?</p>
-   <a class="readmore" href="../flowers/elderflower.html">Read the article →</a>
+   <a class="card-media" href="../flowers/elderflower.html" aria-label="Read the Elderflower article"><video class="flower-video" src="../assets/elderflower-turn-hd.mp4" poster="../assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Teas & Rituals</div>
+    <h3><a href="../flowers/elderflower.html">Elderflower</a></h3>
+    <div class="latin">Sambucus nigra</div>
+    <p class="cardq">Does elder help with colds and flu?</p>
+    <div class="card-foot"><span class="badge early">Promising, but early</span><a class="readmore" href="../flowers/elderflower.html">Read →</a></div>
+   </div>
   </article>
  </div>
 </section>

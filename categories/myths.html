@@ -146,6 +146,15 @@ h1{letter-spacing:-.015em}
 .card .medallion{margin-bottom:16px}
 .card h3{font-size:26px}
 @media(max-width:850px){.stats,.catgrid,.footcols{grid-template-columns:1fr 1fr}}
+.card{padding:0;overflow:hidden}
+.card-media{display:block;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3b1470,#1d0b3d 78%)}
+.card-media video{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card-body .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.card-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-foot .badge{font-size:11px;padding:5px 10px}
+.lib-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.lib-head .search{margin-top:0;max-width:320px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style></head><body>
@@ -166,12 +175,14 @@ h1{letter-spacing:-.015em}
  <p class="sub">Beautiful claims, examined kindly. Tradition says yes — we ask what science says.</p>
  <div class="grid">
   <article class="card" data-cat="myths" data-search="butterfly pea clitoria ternatea myths, checked">
-   <div class="medallion"><video class="flower-video" src="../assets/butterfly-pea-turn-hd.mp4" poster="../assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly in 3D, showing every side"></video></div>
-   <div class="cat">Myths, Checked</div>
-   <h3><a href="../flowers/butterfly-pea.html">Butterfly Pea</a></h3><div class="latin">Clitoria ternatea</div>
-   <p><span class="badge early">Not proven yet</span></p>
-   <p class="cardq">Is blue butterfly pea tea a health miracle?</p>
-   <a class="readmore" href="../flowers/butterfly-pea.html">Read the article →</a>
+   <a class="card-media" href="../flowers/butterfly-pea.html" aria-label="Read the Butterfly Pea article"><video class="flower-video" src="../assets/butterfly-pea-turn-hd.mp4" poster="../assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly in 3D, showing every side"></video></a>
+   <div class="card-body">
+    <div class="cat">Myths, Checked</div>
+    <h3><a href="../flowers/butterfly-pea.html">Butterfly Pea</a></h3>
+    <div class="latin">Clitoria ternatea</div>
+    <p class="cardq">Is blue butterfly pea tea a health miracle?</p>
+    <div class="card-foot"><span class="badge early">Not proven yet</span><a class="readmore" href="../flowers/butterfly-pea.html">Read →</a></div>
+   </div>
   </article>
  </div>
 </section>
