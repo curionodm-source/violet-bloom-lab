@@ -209,6 +209,36 @@ video,img{max-width:100%}
  .card-foot .readmore{font-size:17px}
 }
 @media(max-width:520px){.grid{grid-template-columns:1fr}.footcols{grid-template-columns:1fr}}
+
+.badge.not{background:#f6e3e6;color:#7f1d2d;border-color:#d8a7ad}
+html[data-theme="dark"] .badge.not{background:#4a1620;color:#fecdd3;border-color:#9f1239}
+html[data-theme="dark"] .badge.early{background:#3b1d75;color:#e9ddff;border-color:#6d28d9}
+.catgrid{grid-template-columns:repeat(4,1fr)}
+.catcard .icon{font-family:var(--font-display);font-size:34px;font-weight:900;color:var(--goldsoft)}
+.card .answer{font-size:15.5px;line-height:1.55;color:var(--grey);margin:6px 0 0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick button{background:var(--mist);font-size:14px;padding:7px 14px}
+.hero .search{margin-top:24px}
+@media(max-width:850px){.quick{justify-content:center}.hero .search{margin-left:auto;margin-right:auto}}
+.compare{display:grid;gap:14px;margin-top:26px}
+.crow{display:grid;grid-template-columns:92px 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 12px 32px #6d28d912}
+.crow img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--goldsoft);background:#150826}
+.crow h3{font-size:25px;margin:0}.crow h3 a{color:var(--ink);text-decoration:none}.crow h3 a:hover{color:var(--violet)}
+.crow .meta{font-family:var(--font-text);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--gold);margin:3px 0}
+.crow p{margin:0;color:var(--grey);font-size:15.5px;line-height:1.55}
+.takeaway{margin-top:22px;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--grey);line-height:1.65}
+.takeaway b{color:var(--ink)}
+.shortbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--goldsoft);border-radius:18px;padding:20px 22px;box-shadow:0 14px 36px #6d28d914;margin-top:28px}
+.shortbox b{font-family:var(--font-text);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.shortbox p{font-size:19px;line-height:1.55;margin:7px 0 0;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.fact{background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:14px}
+.fact span{display:block;font-family:var(--font-text);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--grey)}
+.fact strong{display:block;margin-top:5px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.article .question{font-family:var(--font-display);font-style:italic;font-size:23px;line-height:1.45;color:var(--grey);margin-top:16px}
+.empty{display:none;grid-column:1/-1;text-align:center;color:var(--grey);padding:34px;border:1px dashed var(--line);border-radius:20px}
+@media(max-width:1100px){.catgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.crow{grid-template-columns:72px 1fr}.crow img{width:72px;height:72px}.crow .badge{grid-column:2;justify-self:start}.facts{grid-template-columns:1fr 1fr}.catgrid{grid-template-columns:1fr}}
 @media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
@@ -216,17 +246,25 @@ video,img{max-width:100%}
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <a class="logo" href="../index.html"><img class="mark" src="../assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></a>
- <nav><a href="../index.html#flowers">Flowers</a><a href="../categories/health.html">Health &amp; Science</a><a href="../categories/teas.html">Teas &amp; Rituals</a><a href="../categories/myths.html">Myths, Checked</a><a href="../about.html">About</a></nav>
+ <nav><a href="../index.html#flowers">All Flowers</a><a href="../collections/index.html">Collections</a><a href="../evidence.html">Evidence</a></nav>
  <span><button id="pause" type="button">⏸ Pause motion</button> <button id="theme" type="button" aria-label="Switch between light and dark mode">🌙 Dark</button></span>
 </header>
 
 <main class="article" id="main">
- <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../categories/myths.html">Myths, Checked</a> › Butterfly Pea</nav>
- <p class="cat" style="margin-top:26px">Myths, Checked</p>
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../index.html#flowers">All Flowers</a> › Butterfly Pea</nav>
+ <p class="cat" style="margin-top:26px">Teas & Beautiful Drinks · Beautiful but Unproven</p>
  <h1>Butterfly Pea</h1>
  <div class="latin">Clitoria ternatea</div>
+ <p class="question">Is blue butterfly pea tea a health miracle?</p>
  <div class="medallion"><video class="flower-video hero-video" src="../assets/butterfly-pea-turn-hd.mp4" poster="../assets/butterfly-pea.webp" preload="auto" autoplay muted loop playsinline aria-label="A giant butterfly pea flower turning slowly in 3D, showing its front, sides and back"></video></div>
- <div class="metarow"><span class="badge early">Not proven yet</span><span class="meter" role="img" aria-label="Evidence strength: Not proven yet"><i class="on"></i><i></i><i></i></span><span class="cat">Myths, Checked</span></div>
+ <div class="shortbox"><b>Short answer</b><p>The colour change is real chemistry. The health miracle is not proven.</p></div>
+ <div class="facts">
+  <div class="fact"><span>Evidence</span><strong>Not proven yet</strong></div>
+  <div class="fact"><span>Part studied</span><strong>Petals</strong></div>
+  <div class="fact"><span>Form</span><strong>Tea / food colour</strong></div>
+  <div class="fact"><span>Collections</span><strong>Teas & Beautiful Drinks · Beautiful but Unproven</strong></div>
+ </div>
+ <div class="metarow"><span class="badge not">Not proven yet</span><span class="meter" role="img" aria-label="Evidence strength: Not proven yet"><i class="on"></i><i></i><i></i></span></div>
  <h2>The flower</h2>
  <p>Butterfly pea is the vivid blue flower behind Southeast Asia's famous colour-changing tea. Add lemon and the blue becomes violet, then pink — a tiny chemistry show in a cup, and a perfect case for separating proven pigment science from unproven health promises.</p>
  <h2>The claim, checked</h2>
@@ -238,13 +276,13 @@ video,img{max-width:100%}
  <div class="share">
   <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='✓ Link copied'">🔗 Copy link</button>
   <a href="https://wa.me/?text=Butterfly Pea%20—%20Violet%20Bloom%20Lab" target="_blank" rel="noopener">Share on WhatsApp</a>
-  <a href="../categories/myths.html">More in Myths, Checked →</a>
+  <a href="../collections/teas.html">More in Teas & Beautiful Drinks →</a>
  </div>
- <h2>More flowers in the lab</h2>
+ <h2>Keep exploring the same question</h2>
  <div class="moreflowers">
-   <a href="rose-hip.html">Rose Hip<span>Health & Science · Promising, but early</span></a>
-   <a href="elderflower.html">Elderflower<span>Teas & Rituals · Promising, but early</span></a>
-   <a href="lavender.html">Lavender<span>Teas & Rituals · Promising, but early</span></a>
+   <a href="chamomile.html">Chamomile<span>Calm & Sleep · Teas & Beautiful Drinks · Beautiful but Unproven · Not proven yet</span></a>
+   <a href="hibiscus.html">Hibiscus<span>Teas & Beautiful Drinks · Mood, Heart & Body · Stronger evidence</span></a>
+   <a href="passionflower.html">Passionflower<span>Calm & Sleep · Teas & Beautiful Drinks · Promising, but early</span></a>
  </div>
 </main>
 
@@ -260,7 +298,8 @@ video,img{max-width:100%}
    <a href="../about.html">About</a>
    <a href="../privacy.html">Privacy Policy</a>
    <a href="../terms.html">Terms</a>
-   <a href="../index.html#evidence">Evidence scale</a>
+   <a href="../collections/index.html">Collections</a>
+   <a href="../evidence.html">Evidence scale</a>
   </nav></div>
  </div>
  <p class="small">Violet Bloom Lab · Educational information only, not medical advice. Talk to your health care provider before using any flower product for a health condition.</p>
@@ -277,13 +316,29 @@ const pb=document.getElementById('pause');
 if(pb){pb.addEventListener('click',()=>{const p=document.body.classList.toggle('paused');document.querySelectorAll('video').forEach(v=>{if(p)v.pause();else if(v.getBoundingClientRect().bottom>0&&v.getBoundingClientRect().top<innerHeight)v.play().catch(()=>{});});pb.textContent=p?'▶ Play motion':'⏸ Pause motion';pb.setAttribute('aria-pressed',p);});}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('paused');document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();});}
 const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});},{threshold:0.12});
-document.querySelectorAll('.card,.catcard,.legend div').forEach(el=>{el.classList.add('reveal');rio.observe(el);});
+document.querySelectorAll('.card,.catcard,.legend div,.crow').forEach(el=>{el.classList.add('reveal');rio.observe(el);});
 const prog=document.getElementById('progress'),totop=document.getElementById('totop');
 addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
  prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
  totop.classList.toggle('show',h.scrollTop>700);},{passive:true});
 totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const search=document.getElementById('search');
-if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();
- document.querySelectorAll('.card').forEach(c=>{c.style.display=(!q||c.dataset.search.includes(q))?'':'none';});});}
-</script></body></html>
+let activeCollection='all',activeEvidence='all';
+function applyFilters(){const q=search?search.value.trim().toLowerCase():'';
+ let visible=0;
+ document.querySelectorAll('.card').forEach(c=>{
+  const ok=(activeCollection==='all'||c.dataset.collections.split(' ').includes(activeCollection))
+   &&(activeEvidence==='all'||c.dataset.level===activeEvidence)
+   &&(!q||c.dataset.search.includes(q));
+  c.style.display=ok?'':'none';if(ok)visible++;});
+ const empty=document.getElementById('empty');if(empty)empty.style.display=visible?'none':'block';}
+if(search){search.addEventListener('input',applyFilters);}
+document.querySelectorAll('[data-filter-collection]').forEach(b=>b.addEventListener('click',()=>{
+ activeCollection=b.dataset.filterCollection;
+ document.querySelectorAll('[data-filter-collection]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
+document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListener('click',()=>{
+ activeEvidence=b.dataset.filterEvidence;
+ document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
+document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
+ if(search){search.value=b.dataset.quick;applyFilters();
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script></body></html>
