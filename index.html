@@ -4,16 +4,14 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <title>Violet Bloom Lab — Flowers, checked by science</title>
 <meta name="description" content="Beautiful flowers, honest science. Types, teas, health claims and myths — checked against real studies, with sources.">
-<script>
-(function(){try{var t=localStorage.getItem('vbl-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
+<script>(function(){try{var t=localStorage.getItem('vbl-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 :root{--ink:#24103f;--violet:#6d28d9;--lilac:#7c5cbf;--mist:#f1eaff;--cream:#fdfbff;--card:#ffffff;--line:#e0d2fa;--gold:#8a6d08;--goldsoft:#e8c33c;--grey:#3f3854;--header:#fdfbfff2;--band:#f1eaff}
 html[data-theme="dark"]{--ink:#f5f0ff;--violet:#c4b5fd;--lilac:#c4b5fd;--mist:#2e1458;--cream:#170830;--card:#24104a;--line:#4c2a85;--gold:#f5d76e;--goldsoft:#f5d76e;--grey:#e6defa;--header:#170830f2;--band:#1f0b42}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17.5px;line-height:1.65;background:var(--cream);color:var(--ink);transition:background .3s,color .3s}h1,h2,h3,.logo{font-family:Georgia,'Times New Roman',serif}
 a{color:var(--violet)}
 header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,5vw,56px);position:sticky;top:0;background:var(--header);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:clamp(19px,3vw,25px)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:clamp(19px,3vw,25px);color:var(--ink);text-decoration:none}
 .logo em{color:var(--violet);font-style:normal}
 .mark{width:42px;height:42px;animation:spin 30s linear infinite}
 nav{display:flex;gap:20px;font-family:Arial,sans-serif;font-size:14px;font-weight:600}
@@ -29,29 +27,36 @@ h1 span{color:var(--violet)}h1 em{color:var(--gold)}
 .pills span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--mist);color:var(--violet)}
 .flower-wrap{display:grid;place-items:center}
 .medallion{padding:12px;border:1.5px solid var(--goldsoft);border-radius:50%;box-shadow:0 34px 70px #6d28d92b;background:var(--card)}
-.flower{display:block;width:min(82vw,520px);aspect-ratio:1;object-fit:cover;border-radius:50%;animation:float 7s ease-in-out infinite,spin 110s linear infinite}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
-@keyframes spin{to{rotate:360deg}}
-body.paused .flower,body.paused .mark{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.flower,.mark{animation:none}}
-section{max-width:1240px;margin:auto;padding:26px clamp(18px,5vw,56px) 58px}
-h2{font-size:clamp(30px,4.5vw,46px);margin:8px 0;font-weight:700}
-.sub{color:var(--grey);font-size:18px;line-height:1.6;max-width:45em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 24px;box-shadow:0 18px 44px #6d28d914}
-.card .medallion{width:fit-content;margin:0 auto 16px;padding:8px}
-.card .flower{width:min(68vw,280px)}
 .flower-video{display:block;width:min(68vw,300px);aspect-ratio:1;object-fit:cover;border-radius:50%}
 .hero-video{width:min(82vw,520px)}
 .hero-caption{text-align:center;color:var(--grey);font-size:15.5px;margin-top:16px}
 .hero-caption b{color:var(--violet)}
+@keyframes spin{to{rotate:360deg}}
+body.paused .mark{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mark{animation:none}}
+section{max-width:1240px;margin:auto;padding:26px clamp(18px,5vw,56px) 58px}
+h2{font-size:clamp(30px,4.5vw,46px);margin:8px 0;font-weight:700}
+.sub{color:var(--grey);font-size:18px;line-height:1.6;max-width:45em}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 4px}
+.filters button{font-size:15px;padding:10px 18px}
+.filters button.active{background:var(--violet);color:#fff;border-color:var(--violet)}
+html[data-theme="dark"] .filters button.active{color:#170830}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 24px;box-shadow:0 18px 44px #6d28d914;display:flex;flex-direction:column}
+.card .medallion{width:fit-content;margin:0 auto 16px;padding:8px}
 .badge{display:inline-block;font-family:Arial,sans-serif;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 11px;background:#fdf3d7;color:#6e5606;border:1px solid #e8c33c}
 .badge.early{background:var(--mist);color:var(--violet);border-color:var(--line)}
-.card h3{font-size:30px;margin:14px 0 3px}.latin{font-style:italic;color:var(--lilac)}
+.cat{font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:30px;margin:10px 0 3px}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{color:var(--violet)}
+.latin{font-style:italic;color:var(--lilac)}
 .card p{color:var(--grey);line-height:1.72;font-size:17px}
 .card p b{color:var(--ink)}
 .verdict{border-left:3px solid var(--goldsoft);padding-left:13px}
-.source{font-family:Arial,sans-serif;font-size:14.5px;font-weight:600}
+.readmore{margin-top:auto;padding-top:14px;font-family:Arial,sans-serif;font-weight:700;text-decoration:none}
+.spotlight{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:34px;background:var(--card);border:1px solid var(--line);border-radius:34px;padding:clamp(24px,4vw,48px);box-shadow:0 24px 60px #6d28d918}
+.spotlight .medallion{margin:auto}
+.spotlight h2{margin-top:6px}
+.spotlight p{color:var(--grey);font-size:18px;line-height:1.7}
 .band{background:var(--mist);border-top:1px solid #e7ddfb;border-bottom:1px solid var(--line)}
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .legend div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;line-height:1.6;color:var(--grey)}
@@ -65,72 +70,128 @@ footer{background:#170830;color:#e9e2fb;padding:44px clamp(18px,5vw,56px) 40px}
 .foot nav{flex-direction:column;gap:10px}
 .foot nav a{color:#e9e2fb;font-weight:400}
 .small{max-width:1240px;margin:30px auto 0;padding-top:20px;border-top:1px solid #ffffff2b;color:#cbbcf5;line-height:1.65;font-size:14.5px}
-@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.grid,.legend,.legal{grid-template-columns:1fr}header nav{display:none}}
+.article{max-width:860px;margin:auto;padding:34px clamp(18px,5vw,40px) 70px}
+.article h1{font-size:clamp(40px,6vw,64px)}
+.article .latin{font-size:20px;margin-top:6px}
+.article .medallion{width:fit-content;margin:34px auto;padding:10px}
+.article p{color:var(--grey);font-size:18.5px;line-height:1.78}
+.article p b{color:var(--ink)}
+.article h2{font-size:30px;margin-top:40px}
+.back{font-family:Arial,sans-serif;font-weight:700;text-decoration:none}
+.sourcebox{background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:36px;font-size:16.5px;line-height:1.65;color:var(--grey)}
+.moreflowers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.moreflowers a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:20px;font-weight:700}
+.moreflowers a span{display:block;font-family:Arial,sans-serif;font-size:13px;font-weight:600;color:var(--violet);margin-top:4px}
+@media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.grid,.legend,.legal,.moreflowers{grid-template-columns:1fr}header nav{display:none}}
 </style></head><body>
 <header>
- <div class="logo"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="#a78bfa"><ellipse cx="50" cy="24" rx="13" ry="22"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#f5d76e"/></svg><span>Violet <em>Bloom</em> Lab</span></div>
- <nav><a href="#flowers">Flowers</a><a href="#evidence">Health &amp; Science</a><a href="#flowers">Teas &amp; Rituals</a><a href="#flowers">Grow &amp; Care</a><a href="#evidence">Myths, Checked</a></nav>
- <button id="theme" type="button" aria-label="Switch between light and dark mode">🌙 Dark</button>
- <button id="motion" type="button">Pause motion</button>
+ <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="#a78bfa"><ellipse cx="50" cy="24" rx="13" ry="22"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#f5d76e"/></svg><span>Violet <em>Bloom</em> Lab</span></a>
+ <nav><a href="index.html#flowers">Flowers</a><a href="index.html#flowers">Health &amp; Science</a><a href="index.html#flowers">Teas &amp; Rituals</a><a href="index.html#evidence">Myths, Checked</a></nav>
+ <span><button id="pause" type="button">⏸ Pause motion</button> <button id="theme" type="button" aria-label="Switch between light and dark mode">🌙 Dark</button></span>
 </header>
 
-<main>
 <div class="hero">
  <div>
   <div class="kicker">FLOWERS · BEAUTY · HONEST SCIENCE</div>
   <div class="rule"></div>
-  <h1>Every flower.<br><span>Every claim.</span><br><em>Checked.</em></h1>
+  <h1>Every flower.<br>Every claim.<br><em>Checked.</em></h1>
   <p class="lead">Violet Bloom Lab explores the world's most loved flowers — what they are, how people use them, and what science actually says about their benefits. No miracle promises. Every health claim comes with its source.</p>
   <div class="pills"><span>Flower types</span><span>Health &amp; science</span><span>Teas &amp; rituals</span><span>Grow &amp; care</span><span>Myths, checked</span></div>
  </div>
  <div class="flower-wrap"><div><div class="medallion"><video class="flower-video hero-video" src="assets/violet-turn-hd.mp4" poster="assets/violet.webp" preload="auto" autoplay muted loop playsinline aria-label="A giant deep purple violet flower turning slowly in 3D, showing its front, sides and back"></video></div>
-<p class="hero-caption"><b><i>Viola odorata</i></b> — the flower that gave us our name.</p></div></div>
+ <p class="hero-caption"><b><i>Viola odorata</i></b> — the flower that gave us our name.</p></div></div>
 </div>
 
-<section id="flowers">
- <div class="kicker">FIRST FIVE FLOWERS IN THE LAB</div>
- <h2>Meet the flowers</h2>
- <p class="sub">Each article opens with its flower, giant and slowly turning — then separates what is proven, what is promising, and what is still just a beautiful story.</p>
- <div class="grid">
-  <article class="card">
-   <div class="medallion"><video class="flower-video" src="assets/lavender-turn-hd.mp4" poster="assets/lavender.webp" preload="none" muted loop playsinline data-lazy aria-label="A bouquet of purple lavender flowers turning slowly in 3D, showing every side"></video></div>
-   <span class="badge early">Promising, but early</span>
-   <h3>Lavender</h3><div class="latin">Lavandula angustifolia</div>
-   <p class="verdict"><b>Can lavender calm anxiety?</b> Studies suggest a specific lavender oil product taken by mouth might help anxiety, but the research has real limits — small samples and little independent testing. Whether lavender aromatherapy helps anxiety, stress or sleep is still unclear.</p>
-   <p><b>Safety first:</b> food amounts are likely safe. Oral products can cause headache, nausea or burping, and may interact with sedative medicines.</p>
-   <p class="source">Source: <a href="https://www.nccih.nih.gov/health/lavender">NCCIH — Lavender: Usefulness and Safety</a></p>
-  </article>
-  <article class="card">
-   <div class="medallion"><video class="flower-video" src="assets/chamomile-turn-hd.mp4" poster="assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly in 3D, showing its front, sides and back with stem"></video></div>
-   <span class="badge early">Not proven yet</span>
-   <h3>Chamomile</h3><div class="latin">Matricaria chamomilla</div>
-   <p class="verdict"><b>Does chamomile tea really help you sleep?</b> Honestly: not proven. Studies so far have not produced enough reliable evidence to rate chamomile's usefulness for specific conditions. Early research hints at a possible benefit for anxiety, nothing more.</p>
-   <p><b>Safety first:</b> tea amounts are likely safe for most people, but allergic reactions can be serious, especially if you react to ragweed or daisies.</p>
-   <p class="source">Source: <a href="https://www.nccih.nih.gov/health/chamomile">NCCIH — Chamomile: Usefulness and Safety</a></p>
-  </article>
-  <article class="card">
-   <div class="medallion"><video class="flower-video" src="assets/hibiscus-turn-hd.mp4" poster="assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant purple-pink hibiscus flower turning slowly in 3D, showing its front, sides and back"></video></div>
-   <span class="badge">Stronger evidence</span>
-   <h3>Hibiscus</h3><div class="latin">Hibiscus sabdariffa (roselle)</div>
-   <p class="verdict"><b>Can hibiscus tea lower blood pressure?</b> This one has real support: a meta-analysis of 17 trials found hibiscus lowered systolic blood pressure more than placebo, most clearly in people whose pressure started high. The best dose and duration are still being worked out.</p>
-   <p><b>Safety first:</b> generally well tolerated in studies, but because it can lower blood pressure, it deserves care alongside blood-pressure medicine.</p>
-   <p class="source">Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9086798/">Nutrition Reviews — systematic review &amp; meta-analysis of Hibiscus sabdariffa</a></p>
-  </article>
-  <article class="card">
-   <div class="medallion"><video class="flower-video" src="assets/passionflower-turn-hd.mp4" poster="assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower turning slowly in 3D, showing its purple fringed corona, sides and green back with stem"></video></div>
-   <span class="badge early">Promising, but early</span>
-   <h3>Passionflower</h3><div class="latin">Passiflora incarnata</div>
+<section>
+ <div class="kicker">FLOWER IN THE SPOTLIGHT</div>
+ <div class="spotlight">
+  <div class="medallion"><video class="flower-video hero-video" src="assets/passionflower-turn-hd.mp4" poster="assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower turning slowly in 3D, showing every side"></video></div>
+  <div>
+   <div class="cat">Health & Science</div>
+   <h2>Passionflower</h2>
+   <div class="latin">Passiflora incarnata</div>
+   <p>The passionflower is one of the most spectacular flowers on Earth — a purple fringed corona, a green crown, a structure like a small machine. In Brazil its fruit is the beloved maracujá; its leaves and flowers have a long tradition as a calming tea.</p>
    <p class="verdict"><b>Can passionflower calm anxiety?</b> A small amount of research suggests passionflower taken by mouth might reduce anxiety, including anxiety before surgery or dental work — but it has not been studied extensively, and conclusions are not definite yet.</p>
-   <p><b>Safety first:</b> it can cause drowsiness, dizziness or confusion, may interact with anesthesia and sedative medicines, and should not be used during pregnancy.</p>
-   <p class="source">Source: <a href="https://www.nccih.nih.gov/health/passionflower">NCCIH — Passionflower: Usefulness and Safety</a></p>
+   <p><span class="badge early">Promising, but early</span></p>
+   <a class="readmore" href="flowers/passionflower.html">Read the full Passionflower article →</a>
+  </div>
+ </div>
+</section>
+
+<section id="flowers">
+ <div class="kicker">THE FLOWER LIBRARY</div>
+ <h2>Meet the flowers</h2>
+ <p class="sub">Every flower has its own article, opening with the flower itself — giant and slowly turning — then separating what is proven, what is promising, and what is still just a beautiful story. Pick a category to explore.</p>
+ <div class="filters">
+  <button type="button" class="active" data-filter="all">🌸 All flowers</button>
+  <button type="button" data-filter="health">🔬 Health &amp; Science</button>
+  <button type="button" data-filter="teas">🍵 Teas &amp; Rituals</button>
+  <button type="button" data-filter="myths">✨ Myths, Checked</button>
+ </div>
+ <div class="grid">
+  <article class="card" data-cat="teas">
+   <div class="medallion"><video class="flower-video" src="assets/lavender-turn-hd.mp4" poster="assets/lavender.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lavender flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Teas & Rituals</div>
+   <h3><a href="flowers/lavender.html">Lavender</a></h3><div class="latin">Lavandula angustifolia</div>
+   <p><span class="badge early">Promising, but early</span></p>
+   <p class="verdict"><b>Can lavender calm anxiety?</b> Studies suggest a specific lavender oil product taken by mouth might help anxiety, but the research has real limits — small samples and little independent testing. Whether lavender aromatherapy helps anxiety, stress or sleep is still unclear.</p>
+   <a class="readmore" href="flowers/lavender.html">Read the Lavender article →</a>
   </article>
-  <article class="card">
-   <div class="medallion"><video class="flower-video" src="assets/saffron-turn-hd.mp4" poster="assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lilac-purple saffron crocus flower turning slowly in 3D, showing its red saffron stigmas, sides and back"></video></div>
-   <span class="badge early">Promising, but early</span>
-   <h3>Saffron</h3><div class="latin">Crocus sativus</div>
+  <article class="card" data-cat="teas">
+   <div class="medallion"><video class="flower-video" src="assets/chamomile-turn-hd.mp4" poster="assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Teas & Rituals</div>
+   <h3><a href="flowers/chamomile.html">Chamomile</a></h3><div class="latin">Matricaria chamomilla</div>
+   <p><span class="badge early">Not proven yet</span></p>
+   <p class="verdict"><b>Does chamomile tea really help you sleep?</b> Honestly: not proven. Studies so far have not produced enough reliable evidence to rate chamomile's usefulness for specific conditions. Early research hints at a possible benefit for anxiety, nothing more.</p>
+   <a class="readmore" href="flowers/chamomile.html">Read the Chamomile article →</a>
+  </article>
+  <article class="card" data-cat="health">
+   <div class="medallion"><video class="flower-video" src="assets/hibiscus-turn-hd.mp4" poster="assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Health & Science</div>
+   <h3><a href="flowers/hibiscus.html">Hibiscus</a></h3><div class="latin">Hibiscus sabdariffa (roselle)</div>
+   <p><span class="badge">Stronger evidence</span></p>
+   <p class="verdict"><b>Can hibiscus tea lower blood pressure?</b> This one has real support: a meta-analysis of 17 trials found hibiscus lowered systolic blood pressure more than placebo, most clearly in people whose pressure started high. The best dose and duration are still being worked out.</p>
+   <a class="readmore" href="flowers/hibiscus.html">Read the Hibiscus article →</a>
+  </article>
+  <article class="card" data-cat="health">
+   <div class="medallion"><video class="flower-video" src="assets/passionflower-turn-hd.mp4" poster="assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Health & Science</div>
+   <h3><a href="flowers/passionflower.html">Passionflower</a></h3><div class="latin">Passiflora incarnata</div>
+   <p><span class="badge early">Promising, but early</span></p>
+   <p class="verdict"><b>Can passionflower calm anxiety?</b> A small amount of research suggests passionflower taken by mouth might reduce anxiety, including anxiety before surgery or dental work — but it has not been studied extensively, and conclusions are not definite yet.</p>
+   <a class="readmore" href="flowers/passionflower.html">Read the Passionflower article →</a>
+  </article>
+  <article class="card" data-cat="health">
+   <div class="medallion"><video class="flower-video" src="assets/saffron-turn-hd.mp4" poster="assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Health & Science</div>
+   <h3><a href="flowers/saffron.html">Saffron</a></h3><div class="latin">Crocus sativus</div>
+   <p><span class="badge early">Promising, but early</span></p>
    <p class="verdict"><b>Can saffron lift depression?</b> A meta-analysis of seven randomized trials found saffron improved depression symptoms more than placebo and performed comparably to synthetic antidepressants in those trials — but the studies were of moderate quality and results varied, so this is promising, not settled.</p>
-   <p><b>Safety first:</b> culinary amounts are one thing; concentrated supplements are another. Saffron is not a substitute for depression care — talk to a clinician before using it for mood.</p>
-   <p class="source">Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5967372/">Neuropsychiatric Disease and Treatment — meta-analysis of Crocus sativus for major depressive disorder</a></p>
+   <a class="readmore" href="flowers/saffron.html">Read the Saffron article →</a>
+  </article>
+  <article class="card" data-cat="myths">
+   <div class="medallion"><video class="flower-video" src="assets/butterfly-pea-turn-hd.mp4" poster="assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Myths, Checked</div>
+   <h3><a href="flowers/butterfly-pea.html">Butterfly Pea</a></h3><div class="latin">Clitoria ternatea</div>
+   <p><span class="badge early">Not proven yet</span></p>
+   <p class="verdict"><b>Is blue butterfly pea tea a health miracle?</b> The colour magic is real chemistry: its blue pigments turn purple and pink with lemon. The health claims are not there yet — human evidence is limited to small, short studies, and a critical review concludes the therapeutic reputation runs far ahead of the clinical evidence.</p>
+   <a class="readmore" href="flowers/butterfly-pea.html">Read the Butterfly Pea article →</a>
+  </article>
+  <article class="card" data-cat="health">
+   <div class="medallion"><video class="flower-video" src="assets/rose-hip-turn-hd.mp4" poster="assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Health & Science</div>
+   <h3><a href="flowers/rose-hip.html">Rose Hip</a></h3><div class="latin">Rosa canina</div>
+   <p><span class="badge early">Promising, but early</span></p>
+   <p class="verdict"><b>Can rose hip powder ease joint pain?</b> A meta-analysis of three randomized trials (287 patients) found rose hip powder reduced osteoarthritis pain more than placebo, with patients about twice as likely to respond. The catch: all three trials were supported by the manufacturer, so independent replication is still needed.</p>
+   <a class="readmore" href="flowers/rose-hip.html">Read the Rose Hip article →</a>
+  </article>
+  <article class="card" data-cat="teas">
+   <div class="medallion"><video class="flower-video" src="assets/elderflower-turn-hd.mp4" poster="assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly in 3D, showing every side"></video></div>
+   <div class="cat">Teas & Rituals</div>
+   <h3><a href="flowers/elderflower.html">Elderflower</a></h3><div class="latin">Sambucus nigra</div>
+   <p><span class="badge early">Promising, but early</span></p>
+   <p class="verdict"><b>Does elder help with colds and flu?</b> Some preliminary research suggests elderberry — the dark fruit of the same tree whose flowers make elderflower tea and cordial — may relieve symptoms of flu, colds or other upper respiratory infections. The studies are few and small, and there is no good evidence for COVID-19 claims.</p>
+   <a class="readmore" href="flowers/elderflower.html">Read the Elderflower article →</a>
   </article>
  </div>
 </section>
@@ -161,24 +222,28 @@ footer{background:#170830;color:#e9e2fb;padding:44px clamp(18px,5vw,56px) 40px}
    <p>Every flower. Every claim. Checked.</p>
   </div>
   <nav>
-   <a href="#about">About</a>
-   <a href="#privacy">Privacy Policy</a>
-   <a href="#terms">Terms</a>
-   <a href="#flowers">Flowers</a>
-   <a href="#evidence">Health &amp; Science</a>
+   <a href="index.html#about">About</a>
+   <a href="index.html#privacy">Privacy Policy</a>
+   <a href="index.html#terms">Terms</a>
+   <a href="index.html#flowers">Flowers</a>
+   <a href="index.html#evidence">Health &amp; Science</a>
   </nav>
  </div>
  <p class="small">Violet Bloom Lab · Educational information only, not medical advice. Talk to your health care provider before using any flower product for a health condition.</p>
 </footer>
 <script>
 const tb=document.getElementById('theme');
-function paintTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';tb.textContent=d?'☀️ Light':'🌙 Dark';}
-tb.addEventListener('click',()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';const next=d?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('vbl-theme',next);}catch(e){}paintTheme();});
-paintTheme();
-const b=document.getElementById('motion');
-b.addEventListener('click',()=>{const p=document.body.classList.toggle('paused');b.textContent=p?'Play motion':'Pause motion';document.querySelectorAll('video').forEach(v=>p?v.pause():v.play());});
+function syncTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';tb.textContent=d?'☀️ Light':'🌙 Dark';}
+tb.addEventListener('click',()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';const n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('vbl-theme',n);}catch(e){}syncTheme();});
+syncTheme();
 const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!document.body.classList.contains('paused')){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.25});
 document.querySelectorAll('video[data-lazy]').forEach(v=>io.observe(v));
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();});}
-</script>
-</body></html>
+const pb=document.getElementById('pause');
+if(pb){pb.addEventListener('click',()=>{const p=document.body.classList.toggle('paused');document.querySelectorAll('video').forEach(v=>{if(p)v.pause();else if(v.getBoundingClientRect().bottom>0&&v.getBoundingClientRect().top<innerHeight)v.play().catch(()=>{});});pb.textContent=p?'▶ Play motion':'⏸ Pause motion';});}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('paused');document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();});}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ const f=b.dataset.filter;
+ document.querySelectorAll('.card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});
+}));
+</script></body></html>
