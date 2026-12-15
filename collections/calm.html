@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -372,7 +380,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <a class="choice" href="../flowers/lavender.html"><b>If you want</b><strong>The strongest calm claim here</strong>Lavender oil capsules have the most direct anxiety research of the three — but that is not the same claim as lavender tea or scent.<span>Read the Lavender article →</span></a>
   <a class="choice" href="../flowers/chamomile.html"><b>If you want</b><strong>A bedtime cup and a ritual</strong>Chamomile tea is a pleasure and a signal to slow down. Enjoy it as a ritual, not as proven sleep medicine.<span>Read the Chamomile article →</span></a>
   <a class="choice" href="../flowers/passionflower.html"><b>If you want</b><strong>A traditional calming tea</strong>Passionflower has early anxiety research and a long tea tradition. Promising, still thin.<span>Read the Passionflower article →</span></a>
-  <a class="choice" href="../flowers/violet.html"><b>If you want</b><strong>Our own flower, checked</strong>Sweet violet syrup or nasal oil improved sleep scores in five small trials. Promising — and the trials were short and mixed in form.<span>Read the Sweet Violet article →</span></a>
+  <a class="choice" href="../flowers/violet.html"><b>If you want</b><strong>Our own flower, checked</strong>Sweet violet syrup or nasal oil improved overall sleep scores in five small trials. Promising — but falling asleep faster was not clearly shown.<span>Read the Sweet Violet article →</span></a>
   <a class="choice" href="../flowers/valerian.html"><b>If you want</b><strong>The famous sleep root</strong>Valerian is the classic sleep remedy — and the evidence is inconsistent enough that sleep guidelines advise against it for chronic insomnia.<span>Read the Valerian article →</span></a>
   <a class="choice" href="../flowers/lemon-balm.html"><b>If you want</b><strong>A lemon-scented cup</strong>Lemon balm beat placebo for anxiety in a meta-analysis of small trials. A reasonable ritual, not yet proven treatment.<span>Read the Lemon Balm article →</span></a>
   <a class="choice" href="../flowers/damask-rose.html"><b>If you want</b><strong>The scent of roses</strong>Inhaled Damask rose oil eased anxiety in stressful moments across 28 small trials. Comfort, with caveats.<span>Read the Damask Rose article →</span></a>
@@ -382,7 +390,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <a class="crow" href="../flowers/lavender.html"><video src="../assets/lavender-turn-hd-v2.mp4" poster="../assets/lavender-v2.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lavender flower turning slowly"></video><div><h3>Lavender</h3><div class="meta">Flower buds · Oral oil studied</div><p><i>Can lavender calm anxiety?</i> Oil capsules look promising. Lavender tea and scent are still unclear.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/chamomile.html"><video src="../assets/chamomile-turn-hd.mp4" poster="../assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly"></video><div><h3>Chamomile</h3><div class="meta">Flower heads · Tea / extract</div><p><i>Does chamomile tea really help you sleep?</i> A lovely bedtime ritual. A proven sleep effect? Not yet.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/passionflower.html"><video src="../assets/passionflower-turn-hd.mp4" poster="../assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly"></video><div><h3>Passionflower</h3><div class="meta">Leaves & flowers · Tea / extract</div><p><i>Can passionflower calm anxiety?</i> Early studies suggest it might. The proof is still thin.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
-  <a class="crow" href="../flowers/violet.html"><video src="../assets/violet-turn-hd.mp4" poster="../assets/violet.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant sweet violet flower turning slowly"></video><div><h3>Sweet Violet</h3><div class="meta">Flowers · Syrup / nasal oil studied</div><p><i>Can sweet violet help you sleep?</i> Small trials of violet syrup or nasal oil improved sleep scores. Promising, still early.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/violet.html"><video src="../assets/violet-turn-hd.mp4" poster="../assets/violet.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant sweet violet flower turning slowly"></video><div><h3>Sweet Violet</h3><div class="meta">Flowers · Syrup / nasal oil studied</div><p><i>Can sweet violet help you sleep?</i> Maybe a little: small trials improved sleep scores, but people did not clearly fall asleep faster.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/valerian.html"><video src="../assets/valerian-turn-hd-v2.mp4" poster="../assets/valerian.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant valerian flower turning slowly"></video><div><h3>Valerian</h3><div class="meta">Roots & rhizomes · Capsules / tea / extracts</div><p><i>Does valerian really help you sleep?</i> Centuries of sleep fame, inconsistent evidence. Guidelines advise against it for chronic insomnia.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/lemon-balm.html"><video src="../assets/lemon-balm-turn-hd.mp4" poster="../assets/lemon-balm.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lemon balm flower turning slowly"></video><div><h3>Lemon Balm</h3><div class="meta">Leaves · Tea / extracts studied</div><p><i>Can lemon balm calm anxiety?</i> A meta-analysis found less anxiety than placebo — with small, varied trials behind it.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/damask-rose.html"><video src="../assets/damask-rose-turn-hd.mp4" poster="../assets/damask-rose.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant damask rose flower turning slowly"></video><div><h3>Damask Rose</h3><div class="meta">Petals (oil studied) · Aromatherapy / rose water / tea</div><p><i>Can the scent of roses ease anxiety?</i> Inhaled rose oil eased momentary anxiety in trials. Rose tea was not what was tested.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
@@ -447,12 +455,11 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+</script></body></html>

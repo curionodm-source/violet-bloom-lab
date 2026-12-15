@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -373,6 +381,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <a class="choice" href="../flowers/butterfly-pea.html"><b>If you want</b><strong>The colour show</strong>Butterfly pea turns from blue to violet to pink with lemon. That chemistry is real; the health miracle is not proven.<span>Read the Butterfly Pea article →</span></a>
   <a class="choice" href="../flowers/chamomile.html"><b>If you want</b><strong>The bedtime ritual</strong>Chamomile wins on comfort and habit, not on proven sleep effects.<span>Read the Chamomile article →</span></a>
   <a class="choice" href="../flowers/elderflower.html"><b>If you want</b><strong>The spring cordial</strong>Elderflower makes a lovely cordial — but the cold-and-flu studies are about elderberry, the fruit, not the flower.<span>Read the Elderflower article →</span></a>
+  <a class="choice" href="../flowers/violet.html"><b>If you want</b><strong>A syrup that tastes like perfume</strong>Violet syrup and candied flowers are the classic sweet uses of this flower. Enjoy the flavour and the colour — the sleep studies tested measured syrup or nasal oil, not a pretty drink.<span>Read the Sweet Violet article →</span></a>
   <a class="choice" href="../flowers/cornflower.html"><b>If you want</b><strong>The blue field flower</strong>Cornflower petals colour tea blends beautifully. The famous eye remedy behind them is tradition, not human proof.<span>Read the Cornflower article →</span></a>
   <a class="choice" href="../flowers/dandelion.html"><b>If you want</b><strong>The golden weed in a cup</strong>Dandelion root tea is a pleasant bitter ritual. A proven liver detox it is not.<span>Read the Dandelion article →</span></a>
   <a class="choice" href="../flowers/chrysanthemum.html"><b>If you want</b><strong>The cooling golden tea</strong>Chrysanthemum tea is a thousand-year ritual for hot days and tired eyes. The comfort is real; the human proof is not there yet.<span>Read the Chrysanthemum article →</span></a>
@@ -388,7 +397,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <a class="crow" href="../flowers/passionflower.html"><video src="../assets/passionflower-turn-hd.mp4" poster="../assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly"></video><div><h3>Passionflower</h3><div class="meta">Leaves & flowers · Tea / extract</div><p><i>Can passionflower calm anxiety?</i> Early studies suggest it might. The proof is still thin.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/butterfly-pea.html"><video src="../assets/butterfly-pea-turn-hd.mp4" poster="../assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly"></video><div><h3>Butterfly Pea</h3><div class="meta">Petals · Tea / food colour</div><p><i>Is blue butterfly pea tea a health miracle?</i> The colour change is real chemistry. The health miracle is not proven.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/elderflower.html"><video src="../assets/elderflower-turn-hd.mp4" poster="../assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly"></video><div><h3>Elderflower</h3><div class="meta">Berry studied; flower for drinks · Elderberry / flower cordial</div><p><i>Does elder help with colds and flu?</i> Careful: the studies are mostly elderberry, not the flower.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
-  <a class="crow" href="../flowers/violet.html"><video src="../assets/violet-turn-hd.mp4" poster="../assets/violet.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant sweet violet flower turning slowly"></video><div><h3>Sweet Violet</h3><div class="meta">Flowers · Syrup / nasal oil studied</div><p><i>Can sweet violet help you sleep?</i> Small trials of violet syrup or nasal oil improved sleep scores. Promising, still early.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/violet.html"><video src="../assets/violet-turn-hd.mp4" poster="../assets/violet.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant sweet violet flower turning slowly"></video><div><h3>Sweet Violet</h3><div class="meta">Flowers · Syrup / nasal oil studied</div><p><i>Can sweet violet help you sleep?</i> Maybe a little: small trials improved sleep scores, but people did not clearly fall asleep faster.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/calendula.html"><video src="../assets/calendula-turn-hd.mp4" poster="../assets/calendula.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant calendula flower turning slowly"></video><div><h3>Calendula</h3><div class="meta">Flower heads · Ointment / extract on skin</div><p><i>Can calendula help wounds heal?</i> Skin preparations look promising for some wounds, but human results are mixed.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/echinacea.html"><video src="../assets/echinacea-turn-hd.mp4" poster="../assets/echinacea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant echinacea flower turning slowly"></video><div><h3>Echinacea</h3><div class="meta">Roots & aerial parts · Extracts / supplements</div><p><i>Can echinacea stop a cold?</i> It may slightly lower your chance of catching a cold. Shortening one is unproven.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/cornflower.html"><video src="../assets/cornflower-turn-hd-v2.mp4" poster="../assets/cornflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant cornflower flower turning slowly"></video><div><h3>Cornflower</h3><div class="meta">Flower heads · Tea / traditional compress</div><p><i>Can cornflower soothe tired eyes?</i> A beautiful blue tea flower. The eye remedy is tradition, not human proof.</p></div><span class="badge not">Not proven yet</span><span class="go">Read article →</span></a>
@@ -459,12 +468,11 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+</script></body></html>
