@@ -391,19 +391,11 @@ html[data-theme="dark"] .fav-save{color:#f0abfc;border-color:#f0abfc}
 .fav-empty a{display:inline-block;font-family:var(--font-text);font-weight:800;background:var(--violet);color:#fff;
  border-radius:999px;padding:12px 24px;text-decoration:none}
 html[data-theme="dark"] .fav-empty a{color:#170830}
-
-/* Logo glow: brilho vivo (Diuli chose option C, 2026-12-15). */
-.logo-glow{position:relative;flex:none;display:grid;place-items:center}
-.logo-glow::before{content:"";position:absolute;inset:-11px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,1) 0%,rgba(245,215,110,.65) 38%,rgba(167,139,250,.45) 60%,transparent 74%);filter:blur(3px);animation:vbl-logo-glow 3.2s ease-in-out infinite;pointer-events:none}
-.logo-glow .mark{position:relative;z-index:1}
-@keyframes vbl-logo-glow{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
-body.paused .logo-glow::before{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.logo-glow::before{animation:none}}
 </style></head><body>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
 <a class="skip" href="#main">Skip to content</a>
 <header>
- <a class="logo" href="../index.html"><span class="logo-glow"><img class="mark" src="../assets/logo-violet.webp" alt="" width="44" height="44"></span><span>Violet <em>Bloom</em> Lab</span></a>
+ <a class="logo" href="../index.html"><img class="mark" src="../assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></a>
  <nav id="mainnav"><a href="../index.html#flowers">All Flowers</a><a href="../collections/index.html">Collections</a><a href="../grow/index.html">Grow at Home</a><a href="../evidence.html">Evidence</a><a href="../favorites.html">♡ Favorites<span id="fav-count">0</span></a></nav>
  <button id="theme" type="button" aria-label="Switch between light and dark mode">Dark</button>
  <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -459,7 +451,7 @@ body.paused .logo-glow::before{animation-play-state:paused}
 <footer>
  <div class="footcols">
   <div>
-   <div class="logo"><span class="logo-glow"><img class="mark" src="../assets/logo-violet.webp" alt="" width="44" height="44"></span><span>Violet <em>Bloom</em> Lab</span></div>
+   <div class="logo"><img class="mark" src="../assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></div>
    <p>Every flower. Every claim. Checked.</p>
    <p>Beautiful flowers, honest science — built flower by flower.</p>
   </div>
