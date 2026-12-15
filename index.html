@@ -57,8 +57,8 @@ h2{font-size:clamp(30px,4.5vw,46px);margin:8px 0;font-weight:700}
 .filters button{font-size:15px;padding:10px 18px}
 .filters button.active{background:var(--violet);color:#fff;border-color:var(--violet)}
 html[data-theme="dark"] .filters button.active{color:#170830}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 24px;box-shadow:0 18px 44px #6d28d914;display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px;box-shadow:0 18px 44px #6d28d914;display:flex;flex-direction:column}
 .card .medallion{width:fit-content;margin:0 auto 16px;padding:8px}
 .badge{display:inline-block;font-family:Arial,sans-serif;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 11px;background:#fdf3d7;color:#6e5606;border:1px solid #e8c33c}
 .badge.early{background:var(--mist);color:var(--violet);border-color:var(--line)}
@@ -141,8 +141,13 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:'Fraunces',Georgia,serif;font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+.cardq{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
+.card .medallion{margin-bottom:16px}
+.card h3{font-size:26px}
 @media(max-width:850px){.stats,.catgrid,.footcols{grid-template-columns:1fr 1fr}}
-@media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.grid,.legend,.legal,.moreflowers{grid-template-columns:1fr}header nav{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(max-width:850px){.hero,.spotlight{grid-template-columns:1fr;text-align:center}.rule{margin:16px auto}.lead{margin:auto}.pills{justify-content:center}.legend,.legal,.moreflowers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
@@ -210,64 +215,64 @@ h1{letter-spacing:-.015em}
    <div class="cat">Teas & Rituals</div>
    <h3><a href="flowers/lavender.html">Lavender</a></h3><div class="latin">Lavandula angustifolia</div>
    <p><span class="badge early">Promising, but early</span></p>
-   <p class="verdict"><b>Can lavender calm anxiety?</b> Studies suggest a specific lavender oil product taken by mouth might help anxiety, but the research has real limits — small samples and little independent testing. Whether lavender aromatherapy helps anxiety, stress or sleep is still unclear.</p>
-   <a class="readmore" href="flowers/lavender.html">Read the Lavender article →</a>
+   <p class="cardq">Can lavender calm anxiety?</p>
+   <a class="readmore" href="flowers/lavender.html">Read the article →</a>
   </article>
   <article class="card" data-cat="teas" data-search="chamomile matricaria chamomilla teas & rituals">
    <div class="medallion"><video class="flower-video" src="assets/chamomile-turn-hd.mp4" poster="assets/chamomile.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant chamomile flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Teas & Rituals</div>
    <h3><a href="flowers/chamomile.html">Chamomile</a></h3><div class="latin">Matricaria chamomilla</div>
    <p><span class="badge early">Not proven yet</span></p>
-   <p class="verdict"><b>Does chamomile tea really help you sleep?</b> Honestly: not proven. Studies so far have not produced enough reliable evidence to rate chamomile's usefulness for specific conditions. Early research hints at a possible benefit for anxiety, nothing more.</p>
-   <a class="readmore" href="flowers/chamomile.html">Read the Chamomile article →</a>
+   <p class="cardq">Does chamomile tea really help you sleep?</p>
+   <a class="readmore" href="flowers/chamomile.html">Read the article →</a>
   </article>
   <article class="card" data-cat="health" data-search="hibiscus hibiscus sabdariffa (roselle) health & science">
    <div class="medallion"><video class="flower-video" src="assets/hibiscus-turn-hd.mp4" poster="assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Health & Science</div>
    <h3><a href="flowers/hibiscus.html">Hibiscus</a></h3><div class="latin">Hibiscus sabdariffa (roselle)</div>
    <p><span class="badge">Stronger evidence</span></p>
-   <p class="verdict"><b>Can hibiscus tea lower blood pressure?</b> This one has real support: a meta-analysis of 17 trials found hibiscus lowered systolic blood pressure more than placebo, most clearly in people whose pressure started high. The best dose and duration are still being worked out.</p>
-   <a class="readmore" href="flowers/hibiscus.html">Read the Hibiscus article →</a>
+   <p class="cardq">Can hibiscus tea lower blood pressure?</p>
+   <a class="readmore" href="flowers/hibiscus.html">Read the article →</a>
   </article>
   <article class="card" data-cat="health" data-search="passionflower passiflora incarnata health & science">
    <div class="medallion"><video class="flower-video" src="assets/passionflower-turn-hd.mp4" poster="assets/passionflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant passionflower flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Health & Science</div>
    <h3><a href="flowers/passionflower.html">Passionflower</a></h3><div class="latin">Passiflora incarnata</div>
    <p><span class="badge early">Promising, but early</span></p>
-   <p class="verdict"><b>Can passionflower calm anxiety?</b> A small amount of research suggests passionflower taken by mouth might reduce anxiety, including anxiety before surgery or dental work — but it has not been studied extensively, and conclusions are not definite yet.</p>
-   <a class="readmore" href="flowers/passionflower.html">Read the Passionflower article →</a>
+   <p class="cardq">Can passionflower calm anxiety?</p>
+   <a class="readmore" href="flowers/passionflower.html">Read the article →</a>
   </article>
   <article class="card" data-cat="health" data-search="saffron crocus sativus health & science">
    <div class="medallion"><video class="flower-video" src="assets/saffron-turn-hd.mp4" poster="assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Health & Science</div>
    <h3><a href="flowers/saffron.html">Saffron</a></h3><div class="latin">Crocus sativus</div>
    <p><span class="badge early">Promising, but early</span></p>
-   <p class="verdict"><b>Can saffron lift depression?</b> A meta-analysis of seven randomized trials found saffron improved depression symptoms more than placebo and performed comparably to synthetic antidepressants in those trials — but the studies were of moderate quality and results varied, so this is promising, not settled.</p>
-   <a class="readmore" href="flowers/saffron.html">Read the Saffron article →</a>
+   <p class="cardq">Can saffron lift depression?</p>
+   <a class="readmore" href="flowers/saffron.html">Read the article →</a>
   </article>
   <article class="card" data-cat="myths" data-search="butterfly pea clitoria ternatea myths, checked">
    <div class="medallion"><video class="flower-video" src="assets/butterfly-pea-turn-hd.mp4" poster="assets/butterfly-pea.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant butterfly pea flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Myths, Checked</div>
    <h3><a href="flowers/butterfly-pea.html">Butterfly Pea</a></h3><div class="latin">Clitoria ternatea</div>
    <p><span class="badge early">Not proven yet</span></p>
-   <p class="verdict"><b>Is blue butterfly pea tea a health miracle?</b> The colour magic is real chemistry: its blue pigments turn purple and pink with lemon. The health claims are not there yet — human evidence is limited to small, short studies, and a critical review concludes the therapeutic reputation runs far ahead of the clinical evidence.</p>
-   <a class="readmore" href="flowers/butterfly-pea.html">Read the Butterfly Pea article →</a>
+   <p class="cardq">Is blue butterfly pea tea a health miracle?</p>
+   <a class="readmore" href="flowers/butterfly-pea.html">Read the article →</a>
   </article>
   <article class="card" data-cat="health" data-search="rose hip rosa canina health & science">
    <div class="medallion"><video class="flower-video" src="assets/rose-hip-turn-hd.mp4" poster="assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Health & Science</div>
    <h3><a href="flowers/rose-hip.html">Rose Hip</a></h3><div class="latin">Rosa canina</div>
    <p><span class="badge early">Promising, but early</span></p>
-   <p class="verdict"><b>Can rose hip powder ease joint pain?</b> A meta-analysis of three randomized trials (287 patients) found rose hip powder reduced osteoarthritis pain more than placebo, with patients about twice as likely to respond. The catch: all three trials were supported by the manufacturer, so independent replication is still needed.</p>
-   <a class="readmore" href="flowers/rose-hip.html">Read the Rose Hip article →</a>
+   <p class="cardq">Can rose hip powder ease joint pain?</p>
+   <a class="readmore" href="flowers/rose-hip.html">Read the article →</a>
   </article>
   <article class="card" data-cat="teas" data-search="elderflower sambucus nigra teas & rituals">
    <div class="medallion"><video class="flower-video" src="assets/elderflower-turn-hd.mp4" poster="assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly in 3D, showing every side"></video></div>
    <div class="cat">Teas & Rituals</div>
    <h3><a href="flowers/elderflower.html">Elderflower</a></h3><div class="latin">Sambucus nigra</div>
    <p><span class="badge early">Promising, but early</span></p>
-   <p class="verdict"><b>Does elder help with colds and flu?</b> Some preliminary research suggests elderberry — the dark fruit of the same tree whose flowers make elderflower tea and cordial — may relieve symptoms of flu, colds or other upper respiratory infections. The studies are few and small, and there is no good evidence for COVID-19 claims.</p>
-   <a class="readmore" href="flowers/elderflower.html">Read the Elderflower article →</a>
+   <p class="cardq">Does elder help with colds and flu?</p>
+   <a class="readmore" href="flowers/elderflower.html">Read the article →</a>
   </article>
  </div>
 </section>
