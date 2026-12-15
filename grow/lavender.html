@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -385,8 +393,8 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <div class="grow-step"><h3><span>5.</span> Winter</h3><p>Hardy lavenders stay outside in free-draining soil. Tender French and Spanish types need a frost-free place.</p></div>
  </div>
  <div class="grow-warn"><h3>The mistake that kills it</h3><p>Wet roots in winter. Lavender rarely dies of cold — it dies sitting in cold, wet soil. And never prune into bare old wood: it barely regrows from it, so always leave green growth on every stem.</p></div>
- <div class="grow-safety"><h3>Safety first</h3><p>Lavender is grown here for scent and flowers. Keep the species straight: the hardy one for cold gardens is Lavandula angustifolia; tender types will not survive a hard winter outside.</p></div>
- <div class="sourcebox" style="margin-top:26px"><b>Sources</b><ul><li><a href="https://www.rhs.org.uk/plants/lavender/growing-guide" target="_blank" rel="noopener">RHS — How to grow lavender</a></li></ul>
+ <div class="grow-safety"><h3>Safety first</h3><p>Lavender is grown here for scent and flowers. Keep the species straight: the hardy one for cold gardens is Lavandula angustifolia, true lavender; lavandin is its tougher hybrid cousin, and tender types will not survive a hard winter outside.</p></div>
+ <div class="sourcebox" style="margin-top:26px"><b>Sources</b><ul><li><a href="https://www.rhs.org.uk/plants/lavender/growing-guide" target="_blank" rel="noopener">RHS — How to grow lavender</a></li><li><a href="https://list.worldfloraonline.org/wfo-0000224116" target="_blank" rel="noopener">World Flora Online — Lavandula angustifolia Mill. (accepted name)</a></li><li><a href="https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A449008-1" target="_blank" rel="noopener">Plants of the World Online, Kew — Lavandula angustifolia Mill.</a></li></ul>
  Growing guidance checked against the sources above. Educational information only, not medical advice.</div>
 </section>
 </main>
@@ -446,12 +454,11 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+</script></body></html>
