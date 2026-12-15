@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -369,7 +377,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
  <p class="guide-q">Mood, heart, joints or colds — which flower matches your goal?</p>
  <p class="sub">This guide exists to help you choose between these flowers. Each flower's full story, safety and source live in its own article — tap any card or row to open it.</p>
  <div class="choices">
-  <a class="choice" href="../flowers/hibiscus.html"><b>If you want</b><strong>Blood pressure</strong>Roselle hibiscus tea or extract has the strongest evidence here: a modest drop, clearest when pressure starts high.<span>Read the Hibiscus article →</span></a>
+  <a class="choice" href="../flowers/hibiscus.html"><b>If you want</b><strong>Blood pressure</strong>Roselle hibiscus tea or extract has the strongest evidence here: a modest drop of about 7 systolic points, clearest when pressure starts high. Not a replacement for medicine.<span>Read the Hibiscus article →</span></a>
   <a class="choice" href="../flowers/saffron.html"><b>If you want</b><strong>Mood</strong>Saffron threads showed promising depression results in trials — promising, not settled, and never a substitute for care.<span>Read the Saffron article →</span></a>
   <a class="choice" href="../flowers/rose-hip.html"><b>If you want</b><strong>Joint pain</strong>Rose hip powder improved osteoarthritis pain scores, but every trial was maker-funded.<span>Read the Rose Hip article →</span></a>
   <a class="choice" href="../flowers/elderflower.html"><b>If you want</b><strong>Colds and flu</strong>Careful: the preliminary evidence is elderberry fruit. Elderflower tea is a different part of the same tree.<span>Read the Elderflower article →</span></a>
@@ -382,7 +390,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
  </div>
  <h2 style="margin-top:44px">Side by side</h2>
  <div class="compare">
-  <a class="crow" href="../flowers/hibiscus.html"><video src="../assets/hibiscus-turn-hd.mp4" poster="../assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly"></video><div><h3>Hibiscus</h3><div class="meta">Roselle calyx · Tea / extract</div><p><i>Can hibiscus tea lower blood pressure?</i> Probably a little — modest support from 17 trials, clearest when pressure starts high.</p></div><span class="badge">Stronger evidence</span><span class="go">Read article →</span></a>
+  <a class="crow" href="../flowers/hibiscus.html"><video src="../assets/hibiscus-turn-hd.mp4" poster="../assets/hibiscus.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant hibiscus flower turning slowly"></video><div><h3>Hibiscus</h3><div class="meta">Roselle calyx · Tea / extract</div><p><i>Can hibiscus tea lower blood pressure?</i> Probably a little — about 7 points of systolic pressure across 17 trials, clearest when pressure starts high.</p></div><span class="badge">Stronger evidence</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/saffron.html"><video src="../assets/saffron-turn-hd.mp4" poster="../assets/saffron.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant saffron flower turning slowly"></video><div><h3>Saffron</h3><div class="meta">Stigmas (threads) · Supplement / food</div><p><i>Can saffron lift depression?</i> Promising trial results, but not settled science.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/rose-hip.html"><video src="../assets/rose-hip-turn-hd.mp4" poster="../assets/rose-hip.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant rose hip flower turning slowly"></video><div><h3>Rose Hip</h3><div class="meta">Fruit (the hip) · Powder / tea</div><p><i>Can rose hip powder ease joint pain?</i> Pain scores improved, but every trial was maker-funded.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
   <a class="crow" href="../flowers/elderflower.html"><video src="../assets/elderflower-turn-hd.mp4" poster="../assets/elderflower.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant elderflower flower turning slowly"></video><div><h3>Elderflower</h3><div class="meta">Berry studied; flower for drinks · Elderberry / flower cordial</div><p><i>Does elder help with colds and flu?</i> Careful: the studies are mostly elderberry, not the flower.</p></div><span class="badge early">Promising, but early</span><span class="go">Read article →</span></a>
@@ -453,12 +461,11 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+</script></body></html>

@@ -144,6 +144,14 @@ h1{letter-spacing:-.015em}
 #totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;font-size:20px;box-shadow:0 14px 34px #6d28d940;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
 #totop.show{opacity:1;pointer-events:auto}
 .article h2+p::first-letter{font-family:var(--font-display);font-size:54px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--violet);font-weight:900}
+.article.long h2+p::first-letter{font-family:inherit;font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-weight:inherit}
+.article.long p{line-height:1.75}
+.article ul{line-height:1.7;padding-left:22px}
+.article li{margin:8px 0}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:28px 0}
+.glance h2{margin-top:0}
+.glance ul{margin:0}
+.sourcebox ul{margin:10px 0;padding-left:20px;line-height:1.65}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .cardq{font-family:var(--font-display);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--grey);margin:14px 0 4px}
 .card .medallion{margin-bottom:16px}
@@ -338,7 +346,7 @@ html:not([data-theme="dark"]) header nav{background:#fffaf2;border:1.5px solid #
 html[data-theme="dark"] header nav{background:#24104a;border:1.5px solid #6d28d9;box-shadow:0 30px 64px #00000066}
 header.menu-open nav{display:flex}
 header nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;white-space:nowrap}
-header nav a::after{content:"\2192";font-family:var(--font-text);font-size:16px;opacity:.65}
+header nav a::after{content:"92";font-family:var(--font-text);font-size:16px;opacity:.65}
 html:not([data-theme="dark"]) header nav a{color:#2b0a4e}
 html:not([data-theme="dark"]) header nav a:hover{background:#7e1fa2;color:#fff}
 html[data-theme="dark"] header nav a{color:#f5f0ff}
@@ -368,7 +376,7 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <div>
    <div class="kicker">GROW AT HOME</div>
    <h2 style="font-size:clamp(38px,7vw,64px);line-height:1.05;margin:8px 0">Grow Hibiscus at Home</h2>
-   <div class="latin">Hibiscus sabdariffa (roselle)</div>
+   <div class="latin">Sabdariffa gossypiifolia (syn. Hibiscus sabdariffa)</div>
    <div class="rule"></div>
    <p class="lead">The red tea hibiscus: a tall, sun-hungry annual grown for its fleshy scarlet calyces.</p>
    <p><a href="../flowers/hibiscus.html">Read the Hibiscus article: Can hibiscus tea lower blood pressure? →</a></p>
@@ -385,8 +393,8 @@ html[data-theme="dark"] header nav a:hover{background:#c4b5fd;color:#170830}
   <div class="grow-step"><h3><span>5.</span> Winter</h3><p>Frost kills it. In cold climates it is a one-season annual, so starting early indoors is what buys time for calyces before the first frost.</p></div>
  </div>
  <div class="grow-warn"><h3>The mistake that kills it</h3><p>Planting out too early or expecting summer flowers. Cold checks it hard, and it will not flower until the days shorten — in short seasons, frost can arrive before the calyces ripen.</p></div>
- <div class="grow-safety"><h3>Safety first</h3><p>Species clarity matters: hibiscus tea comes from Hibiscus sabdariffa (roselle) calyces. Ornamental hibiscus flowers are a different plant and a different product.</p></div>
- <div class="sourcebox" style="margin-top:26px"><b>Sources</b><ul><li><a href="https://plants.ces.ncsu.edu/plants/sabdariffa-gossypiifolia/" target="_blank" rel="noopener">NC State Extension — Roselle</a></li><li><a href="https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-2/Roselle-Hibiscus.pdf" target="_blank" rel="noopener">UF/IFAS Extension — Roselle Hibiscus (PDF)</a></li></ul>
+ <div class="grow-safety"><h3>Safety first</h3><p>Species clarity matters: hibiscus tea comes from roselle calyces — Sabdariffa gossypiifolia, still labelled Hibiscus sabdariffa almost everywhere. Ornamental hibiscus flowers are a different plant and a different product.</p></div>
+ <div class="sourcebox" style="margin-top:26px"><b>Sources</b><ul><li><a href="https://plants.ces.ncsu.edu/plants/sabdariffa-gossypiifolia/" target="_blank" rel="noopener">NC State Extension — Roselle</a></li><li><a href="https://sfyl.ifas.ufl.edu/media/sfylifasufledu/santa-rosa/docs/pdfs/demo-garden-2/Roselle-Hibiscus.pdf" target="_blank" rel="noopener">UF/IFAS Extension — Roselle Hibiscus (PDF)</a></li><li><a href="https://list.worldfloraonline.org/wfo-1000082921" target="_blank" rel="noopener">World Flora Online — Sabdariffa gossypiifolia (accepted name)</a></li><li><a href="https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A326388-2" target="_blank" rel="noopener">Plants of the World Online, Kew — Hibiscus sabdariffa L., synonym of Sabdariffa gossypiifolia</a></li></ul>
  Growing guidance checked against the sources above. Educational information only, not medical advice.</div>
 </section>
 </main>
@@ -446,12 +454,11 @@ document.querySelectorAll('[data-filter-evidence]').forEach(b=>b.addEventListene
  document.querySelectorAll('[data-filter-evidence]').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{
  if(search){search.value=b.dataset.quick;applyFilters();
- document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));</script><script>
+ document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}}));
 const hdr=document.querySelector('header'),burger=document.getElementById('burger');
 if(hdr&&burger){const setMenu=open=>{hdr.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');};
 burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!hdr.classList.contains('menu-open'));});
 document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
-</script>
-</body></html>
+</script></body></html>
