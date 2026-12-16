@@ -49,6 +49,7 @@ h1 span{color:var(--violet)}h1 em{color:var(--gold)}
 .medallion{padding:0;border:none;border-radius:50%;box-shadow:0 34px 70px #6d28d92b;background:transparent}
 .flower-video{display:block;width:min(68vw,300px);aspect-ratio:1;object-fit:cover;border-radius:50%}
 .hero-video{width:min(82vw,520px)}
+.hero .medallion{width:fit-content;margin:0 auto}
 .hero-caption{text-align:center;color:var(--grey);font-size:15.5px;margin-top:16px}
 .hero-caption b{color:var(--violet)}
 @keyframes spin{to{rotate:360deg}}
@@ -391,6 +392,61 @@ html[data-theme="dark"] .fav-save{color:#f0abfc;border-color:#f0abfc}
 .fav-empty a{display:inline-block;font-family:var(--font-text);font-weight:800;background:var(--violet);color:#fff;
  border-radius:999px;padding:12px 24px;text-decoration:none}
 html[data-theme="dark"] .fav-empty a{color:#170830}
+
+.bc-wrap{max-width:1060px;margin:auto;padding:34px clamp(18px,5vw,40px) 70px}
+.bc-wrap h1{font-size:clamp(38px,6.5vw,62px)}
+.bc-wrap h1 em{color:var(--violet)}
+.bc-sub{color:var(--grey);font-size:18px;line-height:1.6;max-width:42em}
+.bc-honest{color:var(--grey);font-size:15.5px;line-height:1.6;border-left:3px solid var(--goldsoft);padding:10px 16px;margin:18px 0 26px;background:var(--card);border-radius:0 12px 12px 0;max-width:720px}
+.bc-months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 10px}
+@media(min-width:760px){.bc-months{grid-template-columns:repeat(12,1fr)}}
+.bc-mbtn{background:var(--mist);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 2px 9px;font-size:15px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bc-mbtn small{font-size:11px;color:var(--grey);font-weight:600}
+.bc-mbtn[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
+html[data-theme="dark"] .bc-mbtn[aria-pressed="true"]{color:#170830}
+.bc-mbtn[aria-pressed="true"] small{color:inherit;opacity:.85}
+.bc-mbtn.now{outline:2px solid var(--goldsoft);outline-offset:2px}
+.bc-seasons{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.bc-sbtn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;min-height:44px}
+.bc-sbtn[aria-pressed="true"]{background:var(--goldsoft);color:#2a1650;border-color:var(--goldsoft);font-weight:700}
+.bc-count{color:var(--grey);margin:0 0 18px;font-size:15px}
+.bc-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.bc-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.bc-grid{grid-template-columns:1fr 1fr 1fr}}
+.bc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px #6d28d914}
+.bc-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.bc-card .bc-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bc-card h3{margin:0;font-size:24px}
+.bc-card h3 a{color:var(--ink);text-decoration:none}
+.bc-card h3 a:hover{color:var(--violet)}
+.bc-latin{font-style:italic;color:var(--lilac);font-size:15px}
+.bc-card .badge{align-self:flex-start;margin-top:4px}
+.bc-bar{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:10px 0 2px}
+.bc-bar i{height:10px;border-radius:3px;background:var(--line);opacity:.45}
+.bc-bar i.on{opacity:1}
+.bc-barlab{display:flex;justify-content:space-between;font-size:11px;color:var(--grey)}
+.bc-months-txt{font-size:14.5px;font-weight:700}
+.bc-note{font-size:14.5px;line-height:1.55;color:var(--grey);margin:2px 0 0}
+.bc-read{margin-top:auto;padding-top:12px;font-weight:700;text-decoration:none}
+.bc-empty{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:34px 22px;text-align:center;grid-column:1/-1}
+.bc-empty h3{margin:0 0 8px;font-size:24px}
+.bc-empty p{color:var(--grey);line-height:1.6;margin:0 auto;max-width:520px}
+.bc-year{margin-top:52px;padding:0}
+.bc-year .bc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+.bc-yrow{display:grid;grid-template-columns:128px repeat(12,minmax(26px,1fr));gap:3px;align-items:center;min-width:560px;padding:3px 0}
+.bc-yrow.head{font-size:11px;color:var(--grey);text-align:center;font-weight:700}
+.bc-yname{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.bc-yname a{color:var(--ink);text-decoration:none}
+.bc-cell{height:16px;border-radius:4px;background:var(--line);opacity:.28}
+.bc-cell.on{opacity:1}
+.bc-cell.today{outline:2px solid var(--goldsoft);outline-offset:1px}
+.bc-foot{font-size:13.5px;color:var(--grey);line-height:1.65;margin-top:34px;max-width:720px}
+.bc-home{max-width:1240px;margin:auto;padding:10px clamp(18px,5vw,56px) 58px}
+.bc-home-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,40px);text-decoration:none;color:var(--ink);box-shadow:0 18px 44px #6d28d914;transition:transform .25s}
+.bc-home-card:hover{transform:translateY(-4px)}
+.bc-home-card h2{margin:6px 0}
+.bc-home-card p{color:var(--grey);font-size:17.5px;line-height:1.65;max-width:44em;margin:0 0 14px}
+.bc-home-card .bc-go{font-weight:800;color:var(--violet)}
 /* ===== How Flowers Grow v3 — interactive highlight (approved 2026-12-15, namespaced) ===== */
 .hfg *{box-sizing:border-box}
 .hfg{max-width:980px;margin:0 auto;padding:18px clamp(16px,5vw,48px) 54px}
@@ -641,7 +697,7 @@ html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <a class="logo" href="index.html"><img class="mark" src="assets/logo-violet.webp" alt="" width="44" height="44"><span>Violet <em>Bloom</em> Lab</span></a>
- <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="evidence.html">Evidence</a><a href="favorites.html">♡ Favorites<span id="fav-count">0</span></a></nav>
+ <nav id="mainnav"><a href="index.html#flowers">All Flowers</a><a href="collections/index.html">Collections</a><a href="grow/index.html">Grow at Home</a><a href="bloom-calendar.html">Bloom Calendar</a><a href="evidence.html">Evidence</a><a href="favorites.html">♡ Favorites<span id="fav-count">0</span></a></nav>
  <button id="theme" type="button" aria-label="Switch between light and dark mode">Dark</button>
  <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </header>
@@ -1159,6 +1215,15 @@ render();
   <div class="empty" id="empty">No flower matches yet. Try “sleep”, “tea” or “joints”.</div>
  </div>
 </section>
+
+<div class="bc-home">
+ <a class="bc-home-card" href="bloom-calendar.html">
+  <div class="kicker">BLOOM CALENDAR</div>
+  <h2>When flowers bloom</h2>
+  <p>Which of our flowers are in bloom this month — in the northern hemisphere, the southern hemisphere, or a warm tropical climate? Pick your region and your month, and meet the garden in season.</p>
+  <span class="bc-go">Open the bloom calendar →</span>
+ </a>
+</div>
 
 <div class="ornament" aria-hidden="true">❦</div>
 <div class="band"><section id="evidence">
