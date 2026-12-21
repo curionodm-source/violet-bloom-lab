@@ -63,6 +63,19 @@ h2{font-size:clamp(30px,4.5vw,46px);margin:8px 0;font-weight:700}
 .filters button.active{background:var(--violet);color:#fff;border-color:var(--violet)}
 html[data-theme="dark"] .filters button.active{color:#170830}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.show-more{display:block;width:min(460px,100%);margin:38px auto 0;padding:16px 28px;
+ border:1px solid #f2b70559;border-radius:999px;
+ background:linear-gradient(135deg,#5b21b6,#7e1fa2);color:#fff;font-size:16.5px;font-weight:750;
+ letter-spacing:.01em;box-shadow:0 12px 28px #5b21b633;transition:.15s}
+.show-more:hover{transform:translateY(-1px);box-shadow:0 16px 34px #5b21b640}
+.show-more:active{transform:scale(.99)}
+.show-more[hidden]{display:none}
+.show-more-chevron{display:inline-block;width:18px;height:18px;margin-left:7px;vertical-align:-3px;
+ fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+ transition:transform .25s ease}
+.show-more[aria-expanded="true"] .show-more-chevron{transform:rotate(180deg)}
+.show-more-count{display:block;margin-top:3px;font-size:13px;font-weight:550;opacity:.82}
+@media(max-width:850px){.show-more{width:100%}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px;box-shadow:0 18px 44px #6d28d914;display:flex;flex-direction:column}
 .card .medallion{width:fit-content;margin:0 auto 16px;padding:0}
 .badge{display:inline-block;font-family:var(--font-text);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 11px;background:#fdf3d7;color:#6e5606;border:1px solid #e8c33c}
@@ -950,7 +963,7 @@ render();
   <button type="button" data-filter-evidence="early">Promising, but early</button>
   <button type="button" data-filter-evidence="not">Not proven yet</button>
  </div>
- <div class="grid">
+ <div class="grid" id="flower-grid">
   <article class="card" data-collections="calm teas" data-level="strong" data-search="lavender lavandula angustifolia can lavender calm anxiety? anxiety calm sleep scent oil capsule tea calm & sleep · teas & beautiful drinks" data-fav-card="lavender">
    <button type="button" class="fav-heart" data-fav="lavender" data-fav-name="Lavender" aria-pressed="false" aria-label="Save Lavender to favorites">♡</button>
    <a class="card-media" href="flowers/lavender.html" aria-label="Read the Lavender article"><video class="flower-video" src="assets/lavender-turn-hd-v2.mp4" poster="assets/lavender-v2.webp" preload="none" muted loop playsinline data-lazy aria-label="A giant lavender flower turning slowly in 3D, showing every side"></video></a>
@@ -1289,6 +1302,7 @@ render();
   </article>
   <div class="empty" id="empty">No flower matches yet. Try “sleep”, “tea” or “joints”.</div>
  </div>
+ <button type="button" class="show-more" id="show-more" aria-controls="flower-grid" aria-expanded="false" hidden><span class="show-more-label">Show more flowers</span><svg class="show-more-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="show-more-count" id="show-more-count"></span></button>
 </section>
 
 <div class="bc-home">
@@ -1352,14 +1366,43 @@ addEventListener('scroll',()=>{const h=document.documentElement;
 totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const search=document.getElementById('search');
 let activeCollection='all',activeEvidence='all';
-function applyFilters(){const q=search?search.value.trim().toLowerCase():'';
- let visible=0;
- document.querySelectorAll('.card').forEach(c=>{
+/* Show more (Diuli, 2026-12-21): desktop and mobile are deliberately
+   different. Phones open with 4 flowers (cards stack one per row, so
+   scrolling stays short); laptops open with 12 (three per row, four
+   full rows — comfortable to browse a lot at once on a big screen).
+   Each tap reveals the same number again; filtering or searching
+   starts again from the first page.
+   All cards stay in the HTML, so search engines and no-JS visitors see
+   every flower. Pages without the button keep the old behaviour. */
+const showMoreBtn=document.getElementById('show-more');
+const SHOW_MORE_PAGE=(window.matchMedia&&matchMedia('(max-width:850px)').matches)?4:12;
+let shownLimit=SHOW_MORE_PAGE,lastMatching=0;
+function applyFilters(resetLimit){
+ if(resetLimit!==false)shownLimit=SHOW_MORE_PAGE;
+ const q=search?search.value.trim().toLowerCase():'';
+ let matching=0,visible=0;
+ document.querySelectorAll(showMoreBtn?'#flowers .card':'.card').forEach(c=>{
   const ok=(activeCollection==='all'||c.dataset.collections.split(' ').includes(activeCollection))
    &&(activeEvidence==='all'||c.dataset.level===activeEvidence)
    &&(!q||c.dataset.search.includes(q));
-  c.style.display=ok?'':'none';if(ok)visible++;});
- const empty=document.getElementById('empty');if(empty)empty.style.display=visible?'none':'block';}
+  if(ok)matching++;
+  const show=ok&&(!showMoreBtn||matching<=shownLimit);
+  c.style.display=show?'':'none';if(show)visible++;});
+ lastMatching=matching;
+ const empty=document.getElementById('empty');if(empty)empty.style.display=matching?'none':'block';
+ if(showMoreBtn){
+  const allShown=shownLimit>=matching;
+  showMoreBtn.hidden=matching<=SHOW_MORE_PAGE;
+  showMoreBtn.setAttribute('aria-expanded',allShown);
+  showMoreBtn.querySelector('.show-more-label').textContent=allShown?'Show less':'Show more flowers';
+  document.getElementById('show-more-count').textContent=
+   'Showing '+visible+' of '+matching+' flowers';}}
+if(showMoreBtn){
+ showMoreBtn.addEventListener('click',()=>{
+  if(shownLimit>=lastMatching){shownLimit=SHOW_MORE_PAGE;applyFilters(false);
+   document.getElementById('flowers').scrollIntoView({behavior:'smooth'});}
+  else{shownLimit+=SHOW_MORE_PAGE;applyFilters(false);}});
+ applyFilters();}
 if(search){search.addEventListener('input',applyFilters);}
 document.querySelectorAll('[data-filter-collection]').forEach(b=>b.addEventListener('click',()=>{
  activeCollection=b.dataset.filterCollection;
