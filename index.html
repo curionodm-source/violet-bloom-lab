@@ -132,6 +132,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
    the hero box, in English, Portuguese or Polish, with or without accents. */
 .search-wrap{position:relative;width:100%;max-width:520px;margin-top:24px}
 .search-wrap .search{max-width:none;margin-top:0;padding-right:48px}
+/* Hide the browser's own clear × — ours is the violet one. */
+.search-wrap .search::-webkit-search-cancel-button{display:none}
 .search-wrap .search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);
  width:34px;height:34px;padding:0;border:none;background:transparent;color:var(--violet);
  font-size:20px;line-height:1;cursor:pointer}
@@ -752,7 +754,7 @@ html:not([data-theme="dark"]) .ff-card{background:linear-gradient(180deg,#fffdf7
   <h1>Every flower.<br>Every claim.<br><em>Checked.</em></h1>
   <p class="lead">Start with the question you brought — sleep, calm, a beautiful tea — and see what science actually says. No miracle promises. Every health claim comes with its source.</p>
   <div class="search-wrap">
-   <input class="search" id="search" type="search" placeholder="Search every flower — sleep, tea, lavanda, lawenda…" aria-label="Search every flower by name or question" autocomplete="off">
+   <input class="search" id="search" type="search" placeholder="Search every flower — sleep, lavanda…" aria-label="Search every flower by name or question" autocomplete="off">
    <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
    <div class="search-panel" id="search-panel" role="listbox" hidden></div>
   </div>
