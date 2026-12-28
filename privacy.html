@@ -1,5 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="google-site-verification" content="7buskuRXuLUddAXDrVkiPy6ArG18LM93KlFjD-aAjxw">
+<!-- Google tag (gtag.js) -->
+<script>
+  // Violet Bloom Lab test mode: owner/tester visits are ignored by Google Analytics.
+  // Turn on:  ?vbl_test=1   Turn off: ?vbl_test=0
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('vbl_test') === '1') {
+        localStorage.setItem('vbl-test-mode', '1');
+      } else if (params.get('vbl_test') === '0') {
+        localStorage.removeItem('vbl-test-mode');
+      }
+      if (localStorage.getItem('vbl-test-mode') === '1') {
+        window['ga-disable-G-XEN7YYYEZK'] = true;
+      }
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XEN7YYYEZK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XEN7YYYEZK');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6d28d9">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -406,13 +431,16 @@ html[data-theme="dark"] .fav-empty a{color:#170830}
  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › Privacy Policy</nav>
  <h1 style="margin-top:24px">Privacy Policy</h1>
 
- <p>This site collects nothing, tracks nothing and sets no cookies.</p>
+ <p>We count visits with Google Analytics, so we know which flowers people enjoy. There is no account, and we never ask for your name.</p>
+ <h2>Google Analytics and cookies</h2>
+ <p>Google Analytics sets cookies in your browser and collects anonymous visit information for us: the pages you open, roughly which country you are visiting from, whether you use a phone or a computer, and how you found the site. We see totals and patterns, not who you are.</p>
+ <p>If you prefer not to be counted, you can block or delete cookies in your browser settings, or use a browser add-on that blocks Google Analytics. The site works the same either way.</p>
  <h2>What stays on your device</h2>
  <p>Your light or dark mode choice and your favorite flowers (the hearts you tap) are stored only in your own browser, on your own device, so the site remembers them next time. They are never sent to us — we have no server collecting them, and there is no account.</p>
  <h2>External links</h2>
  <p>Our articles link to scientific sources such as NCCIH and PubMed Central. Those sites have their own privacy policies.</p>
  <h2>If anything changes</h2>
- <p>If this ever changes — analytics, ads, a newsletter — this policy will say so clearly first, before the change goes live.</p>
+ <p>If this ever changes — ads, a newsletter, or a different way of counting visits — this policy will say so clearly first, before the change goes live.</p>
 
 </main>
 
